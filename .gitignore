@@ -1,0 +1,45 @@
+# 密鑰與環境
+.env
+.env.local
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# 使用者資料（含上傳的券截圖）
+data/uploads/
+data/coupons.local.json
+
+# 本機資料庫（不要提交使用者資料）
+data/app.db
+*.db
+
+# 系統
+.DS_Store
+Thumbs.db
+
+# SQLite 執行期檔案
+data/app.db-wal
+data/app.db-shm
+*.db-wal
+*.db-shm
+
+# 地址解析快取（本機產生）
+data/geocache.json
+
+# Cloudflare 通道執行檔（自行下載，不進版控）
+tools/cloudflared.exe
+
+# 座標查詢快取與備份
+data/geocache_shops.json
+data/shops.before_geocode.json
+
+# OSM 附近餐廳快取
+data/osm_cache.json
+
+# 本機密鑰（華為雲 key 等）
+.env

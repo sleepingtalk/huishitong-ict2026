@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>惠食通｜我的券包</title>
+<style>
+  :root { --red:#8a1c1c; --bg:#faf7f2; --line:#e3ddd4; }
+  * { box-sizing:border-box; }
+  body { font-family:"Microsoft JhengHei","PingFang TC",sans-serif; max-width:860px;
+         margin:0 auto; padding:16px; background:var(--bg); color:#222; }
+  h1 { font-size:21px; color:var(--red); margin:8px 0 2px; }
+  .sub { font-size:13px; color:#666; margin-bottom:12px; }
+  .banner { font-size:12.5px; padding:7px 10px; border-radius:8px; margin-bottom:12px; }
+  .banner.ok { background:#eef7ee; border:1px solid #8ab88a; color:#245c24; }
+  .banner.warn { background:#fff4e0; border:1px solid #e0a640; color:#8a5a00; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px;
+          padding:12px 14px; margin-bottom:12px; }
+  .card h2 { font-size:14px; margin:0 0 8px; color:#444; font-weight:600; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; }
+  input, select { padding:10px 11px; font-size:14px; border:1px solid #ccc;
+                  border-radius:10px; background:#fff; width:100%; }
+  input[type=file] { border:0; padding:0; }
+  button { padding:10px 16px; font-size:14px; border:0; border-radius:10px;
+           background:var(--red); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.ghost { background:#eee; color:#444; }
+  .grid1 { display:grid; grid-template-columns:1fr; gap:8px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  @media (max-width:560px) { .grid2 { grid-template-columns:1fr; } }
+  .meta { font-size:12px; color:#777; margin-top:6px; line-height:1.6; }
+  .err { color:#a33; font-size:13px; }
+  #canvasWrap { position:relative; margin-top:10px; display:none; }
+  canvas { max-width:100%; border:1px solid var(--line); border-radius:10px; touch-action:none; }
+  .cand { border:1px dashed #c9bfae; border-radius:10px; padding:10px; margin-top:10px; background:#fffdf8; }
+  .cand h3 { font-size:14px; margin:0 0 8px; color:var(--red); }
+  .cp { border:1px solid var(--line); border-radius:10px; padding:10px; margin-top:8px; }
+  .cp b { color:var(--red); }
+  .pill { display:inline-block; font-size:12px; padding:2px 8px; border-radius:99px;
+          background:#f3ece4; color:#6b4b2a; margin-left:6px; }
+  .nav { display:inline-block; font-size:13px; padding:6px 10px; border:1px solid var(--red);
+         color:var(--red); border-radius:8px; text-decoration:none; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<a class="nav" href="/" style="margin:0 0 10px 0;display:inline-block">← 返回惠食通</a>
+<h1>惠食通｜我的券包</h1>
+<div class="sub">上傳一次截圖，之後每次推薦都記得這張券。</div>
+<div id="banner" class="banner warn">請先登入。</div>
+
+<div class="card" id="authCard">
+  <h2>登入／註冊</h2>
+  <div class="grid2">
+    <input id="email" type="text" placeholder="Email">
+    <input id="password" type="password" placeholder="密碼（至少 6 位）">
+  </div>
+  <div class="row" style="margin-top:8px">
+    <button onclick="login()">登入</button>
+    <button class="ghost" onclick="register()">註冊新帳號</button>
+  </div>
+  <div id="authMsg" class="meta"></div>
+</div>
+
+<div id="app" class="hidden">
+  <div class="card">
+    <h2>① 上傳優惠券截圖</h2>
+    <input id="file" type="file" accept="image/*" onchange="pickFile(this.files)">
+    <div class="meta">同一張截圖有多張券也可以，系統會自動逐張分開。若只想讀其中一張，在圖上拖框即可（只框一張會快很多）。</div>
+    <div id="canvasWrap"><canvas id="canvas"></canvas></div>
+    <div class="row" style="margin-top:8px">
+      <button id="ocrBtn" onclick="startOcr('auto')" disabled>讀取券</button>
+      <button class="ghost" onclick="resetCrop()">還原整張圖</button>
+      <button class="ghost" onclick="clearShot()">清除截圖</button>
+      <button class="ghost hidden" id="llmBtn" onclick="startOcr('llm')">讀不準？用視覺模型再讀（約 1–2 分鐘）</button>
+    </div>
+    <div id="ocrMsg" class="meta"></div>
+    <div id="candidates"></div>
+  </div>
+
+  <div class="card">
+    <h2>② 我的券（<span id="count">0</span> 張）</h2>
+    <div id="couponList"></div>
+  </div>
+
+  <div class="row">
+    <button class="ghost" onclick="logout()">登出</button>
+  </div>
+</div>
+
+<div class="meta" style="margin-top:16px">
+  圖片只供讀券與您自己查看，不會公開。優惠以商戶最終解釋為準。
+</div>
+
+<script>
+const banner = document.getElementById('banner');
+const authCard = document.getElementById('authCard');
+const app = document.getElementById('app');
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const wrap = document.getElementById('canvasWrap');
+const ocrBtn = document.getElementById('ocrBtn');
+
+let token = localStorage.getItem('hs_token') || '';
+let lastResult = null;
+let currentFile = null;
+let currentBlob = null;
+let imgEl = null;
+let drag = null;
+let lastSel = null;
+
+function setBanner(text, ok=false) {
+  banner.textContent = text;
+  banner.className = 'banner ' + (ok ? 'ok' : 'warn');
+}
+
+function authHeader() { return { Authorization: 'Bearer ' + token }; }
+
+async function readJson(r) {
+  const text = await r.text();
+  if (!text) return {};
+  try { return JSON.parse(text); }
+  catch { return { detail: '伺服器回應異常（HTTP ' + r.status + '），請重新啟動程式後再試。' }; }
+}
+
+function errText(j, fallback) {
+  const d = j ? j.detail : null;
+  if (!d) return fallback;
+  if (typeof d === 'string') return d;
+  if (Array.isArray(d)) {
+    const first = d[0] || {};
+    const field = (first.loc || []).slice(-1)[0];
+    if (field === 'password') return '密碼至少 6 位';
+    if (field === 'email') return '請填正確的 Email';
+    return first.msg || fallback;
+  }
+  return fallback;
+}
+
+async function api(path, opts={}) {
+  const r = await fetch(path, opts);
+  if (r.status === 401) {
+    localStorage.removeItem('hs_token');
+    token = '';
+    showAuth();
+    throw new Error('請重新登入');
+  }
+  return r;
+}
+
+function showAuth() {
+  authCard.classList.remove('hidden');
+  app.classList.add('hidden');
+  setBanner('請先登入。');
+}
+
+async function showApp() {
+  authCard.classList.add('hidden');
+  app.classList.remove('hidden');
+  setBanner('已登入，可以上傳券。', true);
+  await loadCoupons();
+}
+
+async function login() {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const msg = document.getElementById('authMsg');
+  if (!email || !password) { msg.textContent = '請填 Email 和密碼。'; return; }
+  msg.textContent = '登入中⋯⋯';
+  try {
+    const r = await fetch('/api/auth/login', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email, password})
+    });
+    const j = await readJson(r);
+    if (!r.ok) throw new Error(errText(j, '登入失敗'));
+    token = j.token;
+    localStorage.setItem('hs_token', token);
+    msg.textContent = '';
+    await showApp();
+  } catch (e) { msg.textContent = e.message; }
+}
+
+async function register() {
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  const msg = document.getElementById('authMsg');
+  if (!email) { msg.textContent = '請填 Email。'; return; }
+  if (password.length < 6) { msg.textContent = '密碼至少 6 位。'; return; }
+  msg.textContent = '註冊中⋯⋯';
+  try {
+    const r = await fetch('/api/auth/register', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({email, password})
+    });
+    const j = await readJson(r);
+    if (!r.ok) throw new Error(errText(j, '註冊失敗'));
+    token = j.token;
+    localStorage.setItem('hs_token', token);
+    msg.textContent = '註冊成功。復原碼：' + (j.recovery_code || '') + '（請抄下）';
+    await showApp();
+  } catch (e) { msg.textContent = e.message; }
+}
+
+function logout() {
+  localStorage.removeItem('hs_token');
+  token = '';
+  showAuth();
+}
+
+function pickFile(files) {
+  if (!files || !files[0]) return;
+  currentFile = files[0];
+  currentBlob = files[0];
+  lastResult = null;
+  const url = URL.createObjectURL(files[0]);
+  imgEl = new Image();
+  imgEl.onload = () => {
+    canvas.width = imgEl.naturalWidth;
+    canvas.height = imgEl.naturalHeight;
+    lastSel = null;
+    draw();
+    wrap.style.display = 'block';
+    ocrBtn.disabled = false;
+    document.getElementById('ocrMsg').textContent = '';
+    document.getElementById('candidates').innerHTML = '';
+  };
+  imgEl.src = url;
+}
+
+function draw(sel=null) {
+  if (!imgEl) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(imgEl, 0, 0);
+  if (sel) {
+    ctx.fillStyle = 'rgba(0,0,0,0.45)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(sel.x, sel.y, sel.w, sel.h);
+    ctx.drawImage(imgEl, sel.x, sel.y, sel.w, sel.h, sel.x, sel.y, sel.w, sel.h);
+    ctx.strokeStyle = '#8a1c1c';
+    ctx.lineWidth = Math.max(3, canvas.width / 300);
+    ctx.strokeRect(sel.x, sel.y, sel.w, sel.h);
+  }
+}
+
+function canvasPoint(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * canvas.width / rect.width,
+    y: (e.clientY - rect.top) * canvas.height / rect.height
+  };
+}
+
+canvas.addEventListener('pointerdown', e => {
+  const p = canvasPoint(e);
+  drag = { x0:p.x, y0:p.y, x:p.x, y:p.y };
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', e => {
+  if (!drag) return;
+  const p = canvasPoint(e);
+  drag.x = p.x; drag.y = p.y;
+  const sel = {
+    x: Math.min(drag.x0, drag.x), y: Math.min(drag.y0, drag.y),
+    w: Math.abs(drag.x - drag.x0), h: Math.abs(drag.y - drag.y0)
+  };
+  lastSel = sel.w > 5 && sel.h > 5 ? sel : null;
+  draw(lastSel);
+});
+canvas.addEventListener('pointerup', () => { drag = null; });
+
+function resetCrop() {
+  currentBlob = currentFile;
+  lastSel = null;
+  draw();
+  document.getElementById('ocrMsg').textContent = '已還原為整張圖。';
+}
+
+async function clearShot() {
+  const msg = document.getElementById('ocrMsg');
+  const uploadId = lastResult && lastResult.upload_id;
+
+  let note = '已清除截圖。';
+  if (uploadId) {
+    try {
+      const r = await api('/api/coupons/uploads/' + uploadId, {
+        method: 'DELETE', headers: authHeader()
+      });
+      const j = await readJson(r);
+      if (r.ok && j.deleted === false && j.reason) note = '已清除畫面。' + j.reason;
+      else if (r.ok) note = '已清除截圖，伺服器上的圖片一併刪除。';
+    } catch (e) {
+      note = '畫面已清除，但圖片未能在伺服器刪除：' + e.message;
+    }
+  }
+
+  currentFile = null;
+  currentBlob = null;
+  imgEl = null;
+  lastSel = null;
+  lastResult = null;
+  document.getElementById('file').value = '';
+  canvas.width = 1;
+  canvas.height = 1;
+  ctx.clearRect(0, 0, 1, 1);
+  wrap.style.display = 'none';
+  ocrBtn.disabled = true;
+  document.getElementById('llmBtn').classList.add('hidden');
+  document.getElementById('candidates').innerHTML = '';
+  msg.textContent = note;
+}
+
+function cropBlob() {
+  const sel = lastSel;
+  if (!sel) return null;
+  if (sel.w < 10 || sel.h < 10) return null;
+  const c = document.createElement('canvas');
+  c.width = sel.w; c.height = sel.h;
+  c.getContext('2d').drawImage(imgEl, sel.x, sel.y, sel.w, sel.h, 0, 0, sel.w, sel.h);
+  return new Promise(res => c.toBlob(res, 'image/jpeg', 0.9));
+}
+
+async function startOcr(engine = 'auto') {
+  if (!currentFile) return;
+  ocrBtn.disabled = true;
+  const msg = document.getElementById('ocrMsg');
+  msg.textContent = engine === 'llm'
+    ? '視覺模型讀取中，約 30–120 秒，請不要關閉頁面⋯⋯'
+    : '辨識中：本機約 2–5 秒；免費雲端主機約 40–60 秒，請不要關閉頁面⋯⋯';
+  try {
+    const cropped = await cropBlob();
+    if (cropped) currentBlob = cropped;
+    const fd = new FormData();
+    fd.append('file', currentBlob, 'coupon.jpg');
+    const r = await api('/api/coupons/ocr?engine=' + engine, {
+      method:'POST', headers: authHeader(), body: fd
+    });
+    const j = await readJson(r);
+    if (!r.ok) throw new Error(errText(j, '讀取失敗'));
+    lastResult = j;
+    renderCandidates(j);
+    msg.textContent = describeResult(j);
+  } catch (e) {
+    msg.textContent = e.message;
+  } finally {
+    ocrBtn.disabled = false;
+  }
+}
+
+const CONF_LABEL = { high: '高', medium: '中', low: '低' };
+
+function describeResult(j) {
+  const secs = j.elapsed_ms ? (j.elapsed_ms / 1000).toFixed(1) : '?';
+  const how = j.method === 'llm' ? '視覺模型' : '文字辨識';
+  if (j.error || !(j.coupons || []).length) {
+    return `${how}未能讀出完整資料（用時 ${secs} 秒）。${j.note || '請核對或手動輸入。'}`;
+  }
+  const n = j.coupons.length;
+  return `以${how}讀取，共 ${n} 張，用時 ${secs} 秒。請逐張核對後加入券庫。`;
+}
+
+function field(label, value, type='text') {
+  return `<label class="meta">${label}<input data-f="${label}" type="${type}" value="${value ?? ''}"></label>`;
+}
+
+function renderCandidates(j) {
+  const box = document.getElementById('candidates');
+  box.innerHTML = '';
+  const items = j.coupons || (j.coupon ? [j.coupon] : []);
+  const llmBtn = document.getElementById('llmBtn');
+  if (llmBtn) llmBtn.classList.toggle('hidden', j.method === 'llm');
+  if (!items.length) {
+    box.innerHTML = `<div class="err">${j.note || '讀不到券，請改用視覺模型或手動輸入。'}</div>`;
+    return;
+  }
+  items.forEach((c, idx) => {
+    const div = document.createElement('div');
+    div.className = 'cand';
+    const conf = CONF_LABEL[c.confidence] || '未知';
+    div.innerHTML = `
+      <h3>候選 ${idx + 1}
+        <span class="pill" title="系統依讀到的欄位判斷把握程度：高＝金額、到期日、商戶都讀到；中＝部分欄位要核對；低＝有欄位未讀到。無論高低，加入前請自行核對。">把握程度：${conf}</span>
+      </h3>
+      <div class="grid1">
+        ${field('券名稱（券面原本的名字）', c.title)}
+      </div>
+      <div class="grid2">
+        ${field('平台', c.platform)}
+        ${field('商戶（留空＝全線）', c.shop)}        <label class="meta">類型
+          <select data-f="類型">
+            <option value="minus" ${c.type === 'minus' ? 'selected' : ''}>滿減（減 MOP）</option>
+            <option value="discount" ${c.type === 'discount' ? 'selected' : ''}>折扣（0.9）</option>
+          </select>
+        </label>
+        ${field('數值', c.value, 'number')}
+        ${field('最低消費', c.minSpend, 'number')}
+        ${field('到期日', c.expiry, 'date')}
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button onclick="addCandidate(this, ${j.upload_id})">加入券庫</button>
+      </div>
+      <div class="meta">${c.note || ''}</div>
+      ${c.raw ? `<details><summary class="meta">圖上讀到的文字</summary><div class="meta">${c.raw}</div></details>` : ''}`;
+    box.appendChild(div);
+  });
+}
+
+async function addCandidate(btn, uploadId) {
+  const card = btn.closest('.cand');
+  const get = f => card.querySelector(`[data-f="${f}"]`).value;
+  const type = get('類型');
+  const body = {
+    title: get('券名稱（券面原本的名字）') || null,
+    platform: get('平台') || '未知',
+    shop: get('商戶（留空＝全線）') || null,
+    type,
+    value: parseFloat(get('數值')) || 0,
+    minSpend: parseFloat(get('最低消費')) || 0,
+    expiry: get('到期日') || null,
+    period: 'all', weekdays: 'all', branches: '全線',
+    stackable: null, confidence: 'high', note: '',
+    upload_id: uploadId
+  };
+  try {
+    const r = await api('/api/coupons', {
+      method:'POST', headers: { ...authHeader(), 'Content-Type':'application/json' },
+      body: JSON.stringify(body)
+    });
+    const j = await readJson(r);
+    if (!r.ok) throw new Error(errText(j, '加入失敗'));
+    btn.disabled = true;
+    btn.textContent = '已加入';
+    await loadCoupons();
+  } catch (e) { alert(e.message); }
+}
+
+function cpText(c) {
+  const t = c.type === 'discount'
+    ? `折扣 ${Math.round((c.value || 1) * 100) / 10} 折`
+    : `減 MOP ${c.value ?? '?'}`;
+  return `${c.platform || '未知'}：${c.shop || '全線通用'}　${t}` +
+         (c.minSpend ? `　滿 MOP ${c.minSpend}` : '') +
+         (c.expiry ? `　到期 ${c.expiry}` : '');
+}
+async function loadCoupons() {
+  const box = document.getElementById('couponList');
+  box.textContent = '載入中⋯⋯';
+  try {
+    const r = await api('/api/coupons', { headers: authHeader() });
+    const j = await readJson(r);
+    document.getElementById('count').textContent = (j.items || []).length;
+    if (!j.items || !j.items.length) {
+      box.innerHTML = '<div class="meta">還沒有券。上傳截圖或裁剪後加入。</div>';
+      return;
+    }
+    box.innerHTML = '';
+    j.items.forEach(c => {
+      const div = document.createElement('div');
+      div.className = 'cp';
+      div.innerHTML = `<b>${c.title ? c.title + '　' : ''}${c.shop || '全線通用'}</b>
+        <div>${cpText(c)}</div>
+        ${c.shop && c.shop_known === false
+          ? '<div class="meta" style="color:#a33">商戶名不在餐廳資料庫，推薦時不會用到這張券。請把商戶名改成資料庫寫法（例如「黃枝記粥麵」）。</div>'
+          : ''}
+        <div class="row" style="margin-top:6px">
+          ${c.image_url ? `<button class="ghost" onclick="viewImage('${c.image_url}')">查看截圖</button>` : ''}
+          <button class="ghost" onclick="delCoupon(${c.id})">刪除</button>
+        </div>`;
+      box.appendChild(div);
+    });
+  } catch (e) { box.textContent = e.message; }
+}
+
+async function viewImage(url) {
+  try {
+    const r = await api(url, { headers: authHeader() });
+    const blob = await r.blob();
+    window.open(URL.createObjectURL(blob), '_blank');
+  } catch (e) { alert(e.message); }
+}
+
+async function delCoupon(id) {  if (!confirm('確定刪除這張券？')) return;
+  await api('/api/coupons/' + id, { method:'DELETE', headers: authHeader() });
+  await loadCoupons();
+}
+
+(async function init() {
+  if (!token) { showAuth(); return; }
+  try {
+    const r = await api('/api/auth/me', { headers: authHeader() });
+    if (r.ok) await showApp(); else showAuth();
+  } catch { showAuth(); }
+})();
+</script>
+</body>
+</html>
