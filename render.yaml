@@ -1,0 +1,41 @@
+# Render Blueprint：惠食通上線用
+# 用法：把 repo 推到 GitHub → Render → New → Blueprint → 揀這個 repo
+# 記得在 Render 的 Environment 填 DATABASE_URL 與 SECRET_KEY
+
+services:
+  - type: web
+    name: huishitong
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt "psycopg[binary]>=3.2"
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      # 模型後端：在 Render 的 Environment 直接改（不要寫死在這裡，
+      # 否則每次部署都會被還原成 mock）
+      - key: PROVIDER
+        sync: false
+      # 免費層 512MB：讀券很吃記憶體。設 0 可整個關掉，只保留手動輸入。
+      - key: OCR_ENABLED
+        value: "1"
+      # 限制執行緒，降低記憶體用量
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      # 華為雲 MaaS（填了就把 PROVIDER 改成 maas）
+      - key: MAAS_BASE_URL
+        sync: false
+      - key: MAAS_API_KEY
+        sync: false
+      - key: MAAS_MODEL
+        sync: false
+      # Neon 的連線字串（postgresql://... 會自動改成 psycopg 驅動）
+      - key: DATABASE_URL
+        sync: false
+      # JWT 簽名用，隨便一串長隨機字
+      - key: SECRET_KEY
+        generateValue: true

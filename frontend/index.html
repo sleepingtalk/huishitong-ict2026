@@ -1,0 +1,1094 @@
+﻿<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>惠食通｜附近可用餐券智能選店助手</title>
+<style>
+  :root { --red:#8a1c1c; --bg:#faf7f2; --line:#e3ddd4; }
+  * { box-sizing:border-box; }
+  body { font-family:"Microsoft JhengHei","PingFang TC",sans-serif; max-width:820px; font-size:15.5px;
+         margin:0 auto; padding:16px 16px 104px; background:var(--bg); color:#222; }
+  h1 { font-size:22px; color:var(--red); margin:6px 0 2px; }
+  .sub { font-size:13px; color:#666; margin-bottom:12px; }
+  .banner { font-size:12.5px; padding:8px 11px; border-radius:9px; margin-bottom:12px; }
+  .banner.ok { background:#eef7ee; border:1px solid #8ab88a; color:#245c24; }
+  .banner.warn { background:#fff4e0; border:1px solid #e0a640; color:#8a5a00; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px;
+          padding:12px 14px; margin-bottom:12px; }
+  .card h2 { font-size:14px; margin:0 0 8px; color:#444; font-weight:600; }
+  .fold { padding:10px 14px; }
+  .fold summary { cursor:pointer; font-size:14px; color:#444; outline:none; }
+  .fold[open] summary { margin-bottom:10px; }
+  .fold summary .meta { font-weight:400; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  input[type=text] { flex:1; padding:11px 12px; font-size:14.5px;
+                     border:1px solid #ccc; border-radius:10px; }
+  button { padding:11px 16px; font-size:14.5px; border:0; border-radius:10px;
+           background:var(--red); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.ghost { background:#eee; color:#444; }
+  .meta { font-size:12px; color:#777; margin-top:6px; }
+  .nav { display:inline-block; margin:6px 8px 0 0; font-size:13px;
+         padding:6px 10px; border:1px solid var(--red); color:var(--red);
+         border-radius:8px; text-decoration:none; }
+  .tip { font-size:12px; color:#888; margin-top:10px; line-height:1.6; }
+  .err { color:#a33; font-size:13px; }
+  .u { background:#8a1c1c; color:#fff; padding:10px 13px; border-radius:12px 12px 3px 12px;
+       margin:8px 0 8px auto; max-width:82%; width:fit-content; font-size:15.5px; }
+  .a { background:#fff; border:1px solid var(--line); padding:13px 15px;
+       border-radius:12px 12px 12px 3px; margin:8px auto 8px 0; max-width:94%;
+       font-size:15.5px; line-height:1.78; white-space:pre-wrap; }
+  .sliders { display:grid; gap:8px; }
+  .sl { display:grid; grid-template-columns:88px 1fr 34px; gap:8px; align-items:center;
+        font-size:13px; color:#444; }
+  .sl input[type=range] { width:100%; accent-color:var(--red); }
+  .sl b { text-align:right; font-weight:600; color:var(--red); }
+  .presets { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .presets button { background:#fff; color:var(--red); border:1px solid var(--red);
+                    padding:8px 12px; font-size:13px; }
+  .presets button.on { background:var(--red); color:#fff; }
+  .hidden { display:none; }
+  .log { margin-bottom: 6px; }
+  .composer { position: fixed; left: 50%; transform: translateX(-50%);
+              bottom: 0; width: min(820px, 100%); box-sizing: border-box;
+              display: flex; gap: 8px; padding: 10px 16px 14px;
+              background: rgba(250,247,242,.97); border-top: 1px solid var(--line);
+              z-index: 20; }
+  #chatCard { }
+  .shopcard { background:#fff; border:1px solid var(--line); border-radius:12px;
+              padding:10px 12px; margin:8px 0; font-size:13.5px; line-height:1.7; }
+  .shopcard b { color:var(--red); }
+  .shopcard iframe { width:100%; height:230px; border:1px solid var(--line);
+                     border-radius:10px; margin-top:8px; }
+  .nav4 { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .nav4 a { font-size:12.5px; padding:6px 10px; border-radius:8px; text-decoration:none;
+            border:1px solid var(--red); color:var(--red); }
+  .times { color:#555; margin-top:5px; font-size:13.5px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 6px; }
+  .chips button { background:#fff; border:1px solid #d9cfc4; color:#8a1c1c; border-radius:999px;
+                  padding:8px 14px; font-size:14px; cursor:pointer; }
+  .chips button:hover { background:#faf3ec; }
+.shut { color:#a33; font-weight:600; }
+  .pill { display:inline-block; font-size:11.5px; padding:2px 8px; border-radius:99px;
+          background:#f3ece4; color:#6b4b2a; margin-left:6px; }
+  .pill.new { background:#eef7ee; color:#245c24; }
+  .mic { padding:10px 12px; font-size:16px; line-height:1; }
+  .mic.on { background:var(--red); color:#fff; animation:pulse 1.2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:.55 } }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex;
+           align-items:center; justify-content:center; z-index:60; }
+  .modal .box { background:#fff; border-radius:14px; padding:18px; width:min(360px,90vw);
+                text-align:center; }
+  .stars span { font-size:32px; color:#ddd; cursor:pointer; padding:0 3px; }
+</style>
+</head>
+<body>
+
+<h1>惠食通</h1>
+<div class="sub">附近可用餐券智能選店助手</div>
+<div id="banner" class="banner warn">正在檢查服務狀態⋯⋯</div>
+<div id="wake" class="banner warn" style="display:none"></div>
+<div id="clock" class="meta" style="margin:-6px 0 10px"></div>
+
+<div class="card" style="padding:10px 12px">
+  <div class="row">
+    <div id="who" class="meta" style="margin:0">未登入</div>
+    <div style="flex:1"></div>
+    <a class="nav" href="/coupons" style="margin:0">我的券包</a>
+    <a class="nav hidden" id="loginBtn" href="/coupons" style="margin:0">登入／註冊</a>
+    <button class="ghost hidden" id="logoutBtn" onclick="doLogout()" style="padding:7px 12px;font-size:13px">登出</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>① 我的券包</h2>
+  <div id="walletLine" class="meta">未登入：推薦時不會有券。登入後，系統會用您券包裡的券計算實付。</div>
+  <div class="row" style="margin-top:8px">
+    <a class="nav" href="/coupons" style="margin:0">上傳或管理券</a>
+    <label class="meta" style="display:inline-flex;gap:6px;align-items:center;margin:0">
+      <input type="checkbox" id="expiryToggle" checked onchange="saveExpiryToggle()">
+      提示快到期券
+    </label>
+  </div>
+</div>
+
+<div class="card hidden" id="expiryBox" style="border-color:#e0a640;background:#fffaf0"></div>
+
+<details class="card fold">
+  <summary><b>② 排序偏好（七條權重）</b>　<span class="meta">想自己調就點開；不改也可以直接問</span></summary>
+  <div class="presets" id="presets">
+    <button data-preset="save">最省錢</button>
+    <button data-preset="near">最近</button>
+    <button data-preset="elder">最適合長者</button>
+    <button data-preset="like">我最喜歡</button>
+    <button data-preset="wait">最少等候</button>
+    <button class="ghost" onclick="resetWeights()">回復預設</button>
+  </div>
+  <div class="sliders" id="sliders"></div>
+  <div class="meta">調好後會自動儲存（登入後跨裝置同步）。個人化上限 40；硬條件（休息日、營業時間、輪椅、只有樓梯）永遠優先，權重再高也不會蓋過。</div>
+  <div id="wMsg" class="meta"></div>
+</details>
+
+<div class="card">
+  <h2>③ 我現在在哪（可留空）</h2>
+  <div class="row">
+    <input id="origin" type="text" placeholder="例如 澳門旅遊塔、議事亭前地、氹仔官也街"
+           onkeydown="if(event.key==='Enter')resolveOrigin()">
+    <button class="ghost" onclick="locateMe()">用我的位置</button>
+    <button onclick="resolveOrigin()">定位</button>
+  </div>
+  <div id="originMsg" class="meta">未設定起點時，只會講地址，不會假設您在哪，也不會算時間。</div>
+  <div id="originMap" class="hidden" style="margin-top:10px"></div>
+</div>
+
+<div class="card" id="chatCard">
+  <h2>④ 說出您的需要</h2>
+  <div id="log" class="log"></div>
+  <div class="meta">條件會順著對話累積：先說「今晚宵夜」，再說「一個人、預算一百」，系統會把兩句合起來用。</div>
+  <div class="meta" style="margin-top:8px">
+    <label style="display:inline-flex;gap:6px;align-items:center">
+      <input type="checkbox" id="onlyCoupon" onchange="saveOnlyCoupon()">
+      只推薦我券包裡有券的店
+    </label>
+  </div>
+</div>
+
+<div class="composer">
+  <input id="q" placeholder="例如：今晚四個人，有婆婆，預算四百，議事亭前地附近" type="text" onkeydown="if(event.key==='Enter')send()">
+  <button type="button" class="ghost mic" id="micBtn" onclick="toggleVoice()" title="語音輸入（Chrome／Android 支援最好）">🎤</button>
+        <div id="voiceHint" class="meta" style="display:none;color:#a33"></div>
+  <button id="btn" onclick="send()">推薦</button>
+  <button class="ghost" onclick="clearChat()">清空對話</button>
+</div>
+
+<div class="tip">
+  優惠以商戶最終解釋為準。券以您券包裡的券為準，請自行確認適用分店、時段與最低消費。<br>
+  距離為估算值（直線距離 × 1.35 ÷ 4.5km/h）；您沒有說起點時，不會計算距離，也不會假設。<br>
+  質素用 Google Maps 評分（2026-11-26 核實）。<br>
+  想用手機開：在電腦打開 <a href="/qr">/qr</a> 掃碼。
+</div>
+
+<script>
+const log = document.getElementById('log');
+const q = document.getElementById('q');
+const btn = document.getElementById('btn');
+
+let token = localStorage.getItem('hs_token') || '';
+let weights = null;
+let saveTimer = null;
+let origin = null;          // { label, lat, lng }
+let clockOffset = 0;        // 伺服器時間 − 本機時間
+let clockMeal = '';
+let sessionNeed = {};       // 沿著對話累積的條件
+let history = [];
+let recommended = [];
+let lastQuery = '';      // 上一次問的問題，換權重時原句重跑
+let onlyCoupon = false;
+
+const WKEYS = [
+  ['savings', '節省'],
+  ['distance', '距離'],
+  ['suitability', '長者小孩'],
+  ['taste', '口味'],
+  ['quality', '質素'],
+  ['personalization', '個人化'],
+  ['wait', '輪候'],
+];
+
+const PRESETS = {
+  save:  { savings: 40, distance: 10, suitability: 10, taste: 10, quality: 5,  personalization: 5,  wait: 10 },
+  near:  { savings: 10, distance: 40, suitability: 15, taste: 10, quality: 10, personalization: 5,  wait: 10 },
+  elder: { savings: 10, distance: 20, suitability: 40, taste: 10, quality: 10, personalization: 5,  wait: 5  },
+  like:  { savings: 10, distance: 10, suitability: 5,  taste: 20, quality: 15, personalization: 40, wait: 0  },
+  wait:  { savings: 10, distance: 20, suitability: 10, taste: 10, quality: 5,  personalization: 5,  wait: 40 },
+};
+
+const DEFAULT_W = {
+  savings: 20, distance: 15, suitability: 20, taste: 15,
+  quality: 10, personalization: 10, wait: 10,
+};
+
+function authHeader() {
+  return token ? { Authorization: 'Bearer ' + token } : {};
+}
+
+async function readJson(r) {
+  const t = await r.text();
+  if (!t) return {};
+  try { return JSON.parse(t); }
+  catch { return { detail: '伺服器回應異常（HTTP ' + r.status + '）' }; }
+}
+
+// ---------------------------------------------------------------- 滑桿
+
+function buildSliders() {
+  const box = document.getElementById('sliders');
+  box.innerHTML = '';
+  WKEYS.forEach(([key, label]) => {
+    const row = document.createElement('label');
+    row.className = 'sl';
+    row.innerHTML = `<span>${label}</span>
+      <input type="range" min="0" max="40" step="5" data-k="${key}">
+      <b data-v="${key}"></b>`;
+    box.appendChild(row);
+  });
+  box.querySelectorAll('input').forEach(inp => {
+    inp.addEventListener('input', () => {
+      weights[inp.dataset.k] = Number(inp.value);
+      paintWeights();
+      scheduleSave();
+      document.querySelectorAll('#presets button[data-preset]').forEach(b => b.classList.remove('on'));
+    });
+  });
+}
+
+function paintWeights() {
+  WKEYS.forEach(([key]) => {
+    const inp = document.querySelector(`#sliders input[data-k="${key}"]`);
+    const out = document.querySelector(`#sliders b[data-v="${key}"]`);
+    if (inp) inp.value = weights[key];
+    if (out) out.textContent = weights[key];
+  });
+}
+
+function applyPreset(name) {
+  const p = PRESETS[name];
+  if (!p) return;
+  weights = { ...p };
+  paintWeights();
+  document.querySelectorAll('#presets button[data-preset]').forEach(b =>
+    b.classList.toggle('on', b.dataset.preset === name));
+  scheduleSave();
+  if (lastQuery) send(lastQuery);   // 換了預設就重新排序
+}
+
+function resetWeights() {
+  weights = { ...DEFAULT_W };
+  paintWeights();
+  document.querySelectorAll('#presets button[data-preset]').forEach(b => b.classList.remove('on'));
+  scheduleSave();
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveWeights, 600);
+}
+
+async function saveWeights() {
+  const msg = document.getElementById('wMsg');
+  localStorage.setItem('hs_weights', JSON.stringify(weights));
+  if (!token) { msg.textContent = '未登入：偏好只存在這台裝置。'; return; }
+  try {
+    const r = await fetch('/api/auth/me/weights', {
+      method: 'PUT',
+      headers: { ...authHeader(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...weights, explore: true }),
+    });
+    const j = await readJson(r);
+    msg.textContent = r.ok ? '已儲存偏好。' : (j.detail || '儲存失敗');
+  } catch (e) { msg.textContent = '儲存失敗：' + e.message; }
+}
+
+// ---------------------------------------------------------------- 登入狀態
+
+function paintWho(state) {
+  const who = document.getElementById('who');
+  const out = document.getElementById('logoutBtn');
+  const loginBtn = document.getElementById('loginBtn');
+  if (token && localStorage.getItem('hs_email')) {
+    who.textContent = '已登入：' + localStorage.getItem('hs_email');
+    out.classList.remove('hidden');
+    if (loginBtn) loginBtn.classList.add('hidden');
+  } else {
+    who.textContent = state === 'expired'
+      ? '登入已失效（可能因為網站更新），請再登入一次'
+      : '未登入：推薦仍可用，但沒有券。登入後自動使用券包。';
+    out.classList.add('hidden');
+    if (loginBtn) loginBtn.classList.remove('hidden');
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem('hs_token');
+  localStorage.removeItem('hs_email');
+  token = '';
+  paintWho();
+  walletLine(0);
+  health();
+}
+
+async function loadMe() {
+  if (!token) { weights = weights || { ...DEFAULT_W }; paintWeights(); return; }
+  try {
+    const r = await fetch('/api/auth/me', { headers: authHeader() });
+    if (!r.ok) {
+      token = '';
+      localStorage.removeItem('hs_token');
+      localStorage.removeItem('hs_email');
+      weights = { ...DEFAULT_W };
+      paintWeights();
+      paintWho('expired');
+      return;
+    }
+    const j = await readJson(r);
+    localStorage.setItem('hs_email', j.email);
+    weights = { ...DEFAULT_W, ...(j.weights || {}) };
+    paintWeights();
+    paintWho();
+  } catch (e) {
+    weights = weights || { ...DEFAULT_W };
+    paintWeights();
+  }
+}
+
+// ---------------------------------------------------------------- 狀態
+
+function walletLine(n) {
+  const el = document.getElementById('walletLine');
+  if (!token) {
+    el.textContent = '未登入：推薦時不會有券。登入後，系統會用您券包裡的券計算實付。';
+    return;
+  }
+  el.textContent = n > 0
+    ? `券包目前有 ${n} 張券，推薦時會自動比對可用的一張。`
+    : '券包目前沒有券。上傳截圖後，推薦就會自動扣券。';
+}
+
+async function health(retry = 0) {
+  const el = document.getElementById('banner');
+  const wake = document.getElementById('wake');
+  const started = Date.now();
+  let timer = null;
+  if (wake) {
+    wake.style.display = 'block';
+    wake.textContent = '正在連接伺服器…';
+    timer = setInterval(() => {
+      const s = Math.round((Date.now() - started) / 1000);
+      wake.textContent = `服務正在喚醒（已等待 ${s} 秒）。免費層首次開啟約需 30–60 秒，請稍等…`;
+    }, 1000);
+  }
+  try {
+    const r = await fetch('/api/health', { headers: authHeader() });
+    const j = await readJson(r);
+    const real = j.llm && j.llm.real;
+    el.className = 'banner ' + (real ? 'ok' : 'warn');
+    el.textContent = `引擎：${j.llm.label}｜餐廳 ${j.shops} 間｜可用券 ${j.coupons} 張` +
+                     (j.logged_in ? '｜已登入 ' + j.email : '');
+    if (wake) {
+      clearInterval(timer);
+      wake.style.display = 'none';
+    }
+    walletLine(j.coupons || 0);
+  } catch (e) {
+    clearInterval(timer);
+    if (wake) {
+      wake.style.display = 'block';
+      wake.textContent = '仍未能連接。免費層首次開啟約需 30–60 秒；稍後會自動再試。';
+    }
+    el.className = 'banner warn';
+    el.textContent = '無法連接後端，請確認服務已啟動。';
+    if (retry < 6) setTimeout(() => health(retry + 1), 8000);
+  }
+}
+
+function bubble(text, cls) {
+  const d = document.createElement('div');
+  d.className = cls;
+  d.textContent = text;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  return d;
+}
+
+// ---------------------------------------------------------------- 時間
+
+const WEEK_NAMES = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+function paintClock() {
+  const el = document.getElementById('clock');
+  if (!el) return;
+  const d = new Date(Date.now() + clockOffset);
+  const pad = n => String(n).padStart(2, '0');
+  el.textContent = `現在 ${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} `
+    + `${pad(d.getHours())}:${pad(d.getMinutes())}（${WEEK_NAMES[d.getDay()]}）`
+    + (clockMeal ? ` ・ ${clockMeal}` : '')
+    + ' ・ 澳門時間 ・ 系統自動用這個時間判斷休息日與是否營業中';
+}
+
+async function syncClock() {
+  try {
+    const r = await fetch('/api/now');
+    const j = await readJson(r);
+    if (!j.iso) return;
+    clockOffset = new Date(j.iso).getTime() - Date.now();
+    clockMeal = j.meal_label || '';
+    paintClock();
+  } catch (e) { /* 取不到就沿用本機時間 */ }
+}
+
+// ---------------------------------------------------------------- 起點
+
+function mapUrl(lat, lng) {
+  const pad = 0.004;
+  const bbox = `${lng - pad},${lat - pad},${lng + pad},${lat + pad}`;
+  return `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat},${lng}`;
+}
+
+function showOriginMap(lat, lng) {
+  const box = document.getElementById('originMap');
+  box.innerHTML = `<iframe src="${mapUrl(lat, lng)}" loading="lazy"></iframe>`;
+  box.classList.remove('hidden');
+}
+
+function setOrigin(o) {
+  origin = { label: o.label, lat: o.lat, lng: o.lng };
+  localStorage.setItem('hs_origin', JSON.stringify(origin));
+  document.getElementById('originMsg').textContent =
+    `起點：${o.label}（${o.source || '座標'}）。距離與時間會由這裡計算。`;
+  showOriginMap(o.lat, o.lng);
+}
+
+async function resolveOrigin() {
+  const q = document.getElementById('origin').value.trim();
+  const msg = document.getElementById('originMsg');
+  if (!q) {
+    origin = null;
+    localStorage.removeItem('hs_origin');
+    document.getElementById('originMap').classList.add('hidden');
+    msg.textContent = '已清除起點。沒有起點時只會講地址，不會假設您在哪。';
+    return;
+  }
+  msg.textContent = '正在定位⋯⋯';
+  try {
+    const r = await fetch('/api/geocode?q=' + encodeURIComponent(q));
+    const j = await readJson(r);
+    if (!j.ok) { msg.textContent = j.detail || '找不到這個地點。'; return; }
+    setOrigin(j);
+  } catch (e) {
+    msg.textContent = '定位失敗：' + e.message;
+  }
+}
+
+function geoHint() {
+  return '按網址列左邊的圖示（鎖頭或滑桿）→「位置」→「允許」，再重新載入本頁；'
+       + '或直接在上面的輸入框打地點名稱，例如「澳門旅遊塔」。';
+}
+
+function locateMe() {
+  const msg = document.getElementById('originMsg');
+
+  if (!window.isSecureContext) {
+    msg.textContent = '這個網址不是 HTTPS 或 localhost，瀏覽器不會給位置。' + geoHint();
+    return;
+  }
+  if (!navigator.geolocation) {
+    msg.textContent = '這個瀏覽器不支援定位。' + geoHint();
+    return;
+  }
+
+  msg.textContent = '正在取得您的位置，瀏覽器會先問您是否允許⋯⋯';
+  setTimeout(() => {
+    if (msg.textContent.includes('正在取得')) {
+      msg.textContent = '仍在取得位置⋯⋯如果一直卡住，可以直接在下面輸入地點（例如「議事亭前地」）。';
+    }
+  }, 6000);
+  navigator.geolocation.getCurrentPosition(
+    async pos => {
+      const lat = pos.coords.latitude;
+      const lng = pos.coords.longitude;
+      setOrigin({
+        label: '我的位置', lat, lng, source: '裝置定位',
+      });
+      msg.textContent = `已取得位置（誤差約 ${Math.round(pos.coords.accuracy)} 米），正在查附近地名⋯⋯`;
+      try {
+        const r = await fetch(`/api/geocode/reverse?lat=${lat}&lng=${lng}`);
+        const j = await readJson(r);
+        if (j.ok && j.label) {
+          setOrigin({ label: j.label, lat, lng, source: '裝置定位' });
+        } else {
+          msg.textContent = `已取得位置（誤差約 ${Math.round(pos.coords.accuracy)} 米）。`
+            + '取不到附近地名，但仍會用座標計算距離。';
+        }
+      } catch (e) {
+        msg.textContent = '已取得位置，但查地名失敗；仍會用座標計算距離。';
+      }
+    },
+    err => {
+      if (err.code === 1) {
+        msg.textContent = '您（或瀏覽器）拒絕了定位權限。' + geoHint();
+      } else if (err.code === 3) {
+        msg.textContent = '定位逾時。請到空曠位置再試，或直接輸入地點名稱。';
+      } else {
+        msg.textContent = '暫時取不到位置（' + err.message + '）。請再試一次，或直接輸入地點名稱。';
+      }
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 30000 },
+  );
+}
+
+// ---------------------------------------------------------------- 打卡與評分
+
+async function checkIn(name, btn) {
+  if (!token) {
+    alert('請先登入。右上角可到「我的券包」登入或註冊，登入後打卡與評分會跨裝置同步。');
+    return;
+  }
+  btn.disabled = true;
+  try {
+    const r = await fetch('/api/visits', {
+      method: 'POST',
+      headers: { ...authHeader(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({ shop_name: name }),
+    });
+    const j = await readJson(r);
+    if (!r.ok) throw new Error(errText(j, '打卡失敗'));
+    btn.textContent = `已打卡（第 ${j.times} 次）`;
+    openRating(name);
+  } catch (e) {
+    btn.disabled = false;
+    alert(e.message);
+  }
+}
+
+function openRating(name) {
+  const old = document.getElementById('ratingModal');
+  if (old) old.remove();
+
+  const m = document.createElement('div');
+  m.id = 'ratingModal';
+  m.className = 'modal';
+  m.innerHTML = `<div class="box">
+    <div style="font-size:15px;margin-bottom:4px">${name}</div>
+    <div class="meta" style="margin-bottom:8px">用餐後給個評分，可以略過</div>
+    <div class="stars" id="stars">${[1, 2, 3, 4, 5].map(i => `<span data-v="${i}">★</span>`).join('')}</div>
+    <input id="rvComment" type="text" placeholder="一句話（可留空）" style="margin-top:10px">
+    <div class="row" style="justify-content:center;margin-top:12px">
+      <button id="rvSave">送出</button>
+      <button class="ghost" onclick="closeRating()">略過</button>
+    </div>
+    <div id="rvMsg" class="meta"></div>
+  </div>`;
+  document.body.appendChild(m);
+
+  let value = 0;
+  const stars = m.querySelector('#stars');
+  stars.addEventListener('click', e => {
+    const v = Number(e.target.dataset.v || 0);
+    if (!v) return;
+    value = v;
+    [...stars.children].forEach((el, i) => { el.style.color = i < v ? '#e0a640' : '#ddd'; });
+  });
+
+  m.querySelector('#rvSave').onclick = async () => {
+    if (!value) { m.querySelector('#rvMsg').textContent = '請先選星數。'; return; }
+    const comment = m.querySelector('#rvComment').value.trim();
+    try {
+      const r = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { ...authHeader(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ shop_name: name, rating: value, comment }),
+      });
+      const j = await readJson(r);
+      if (!r.ok) throw new Error(errText(j, '送出失敗'));
+      m.querySelector('#rvMsg').textContent =
+        `已記錄：${value} 星（這間店共有 ${j.count} 個評分）`;
+      setTimeout(() => m.remove(), 900);
+    } catch (e) {
+      m.querySelector('#rvMsg').textContent = e.message;
+    }
+  };
+}
+
+function closeRating() {
+  const m = document.getElementById('ratingModal');
+  if (m) m.remove();
+}
+
+// ---------------------------------------------------------------- 輪候回報
+
+function openWait(name, card) {
+  if (!token) {
+    alert('請先登入（右上「我的券包」），回報才會記錄。');
+    return;
+  }
+  const old = document.getElementById('waitModal');
+  if (old) old.remove();
+
+  const m = document.createElement('div');
+  m.id = 'waitModal';
+  m.className = 'modal';
+  const opts = [0, 5, 10, 15, 20, 30, 45, 60];
+  m.innerHTML = `<div class="box">
+    <div style="font-size:15px;margin-bottom:4px">${name}</div>
+    <div class="meta" style="margin-bottom:10px">您現在排隊大約要等多久？</div>
+    <div class="row" style="justify-content:center">
+      ${opts.map(v => `<button class="ghost" data-v="${v}">${v === 0 ? '不用等' : v + ' 分'}</button>`).join('')}
+    </div>
+    <div class="row" style="justify-content:center;margin-top:12px">
+      <button class="ghost" onclick="closeWait()">略過</button>
+    </div>
+    <div id="waitMsg" class="meta"></div>
+  </div>`;
+  document.body.appendChild(m);
+
+  m.querySelectorAll('button[data-v]').forEach(btn => {
+    btn.onclick = async () => {
+      const minutes = Number(btn.dataset.v);
+      try {
+        const r = await fetch('/api/waits', {
+          method: 'POST',
+          headers: { ...authHeader(), 'Content-Type': 'application/json' },
+          body: JSON.stringify({ shop_name: name, minutes }),
+        });
+        const j = await readJson(r);
+        if (!r.ok) throw new Error(errText(j, '回報失敗'));
+        const line = [...card.querySelectorAll('.times')].find(el => el.textContent.startsWith('輪候：'));
+        if (line) line.textContent = '輪候：' + j.text;
+        m.querySelector('#waitMsg').textContent = '已記錄，謝謝。' + j.text;
+        setTimeout(() => m.remove(), 900);
+      } catch (e) {
+        m.querySelector('#waitMsg').textContent = e.message;
+      }
+    };
+  });
+}
+
+function closeWait() {
+  const m = document.getElementById('waitModal');
+  if (m) m.remove();
+}
+
+// ---------------------------------------------------------------- 到期提示
+
+function expiryEnabled() {
+  return localStorage.getItem('hs_expiry_off') !== '1';
+}
+
+function saveExpiryToggle() {
+  const on = document.getElementById('expiryToggle').checked;
+  localStorage.setItem('hs_expiry_off', on ? '0' : '1');
+  if (on) loadReminders();
+  else document.getElementById('expiryBox').classList.add('hidden');
+}
+
+async function loadReminders() {
+  const box = document.getElementById('expiryBox');
+  const toggle = document.getElementById('expiryToggle');
+  if (toggle) toggle.checked = expiryEnabled();
+  if (!token || !expiryEnabled()) {
+    box.classList.add('hidden');
+    return;
+  }
+  const today = new Date().toISOString().slice(0, 10);
+  if (localStorage.getItem('hs_expiry_hide') === today) {
+    box.classList.add('hidden');
+    return;
+  }
+  try {
+    const r = await fetch('/api/reminders?days=7', { headers: authHeader() });
+    const j = await readJson(r);
+    if (!r.ok || !j.items || !j.items.length) {
+      box.classList.add('hidden');
+      return;
+    }
+    const lines = j.items.slice(0, 4).map(c => {
+      const name = c.shop || '全線通用';
+      const left = c.days_left === 0 ? '今天到期' : `${c.days_left} 天後到期`;
+      return `${name}（${c.expiry}，${left}）`;
+    }).join('、');
+    box.innerHTML = `
+      <div class="row" style="justify-content:space-between">
+        <b style="color:#8a1c1c">有 ${j.count} 張券 7 天內到期</b>
+        <button class="ghost" style="padding:5px 10px;font-size:12.5px"
+                onclick="hideReminderToday()">今天不再提示</button>
+      </div>
+      <div class="meta" style="margin-top:6px">${lines}${j.count > 4 ? '…' : ''}</div>
+      <div class="meta" style="margin-top:4px">想關掉提示：上面的「提示快到期券」取消勾選。</div>`;
+    box.classList.remove('hidden');
+  } catch (e) {
+    box.classList.add('hidden');
+  }
+}
+
+function hideReminderToday() {
+  localStorage.setItem('hs_expiry_hide', new Date().toISOString().slice(0, 10));
+  document.getElementById('expiryBox').classList.add('hidden');
+}
+
+// ---------------------------------------------------------------- 語音輸入
+
+let voice = null;
+let listening = false;
+let voiceSeq = 0;        // 每次開新語音就加一，舊的回呼會失效
+
+let silenceTimer = null;   // 靜音多久之後自動收線
+let maxTimer = null;       // 最長錄音時間
+
+function clearVoiceTimers() {
+  clearTimeout(silenceTimer); silenceTimer = null;
+  clearTimeout(maxTimer); maxTimer = null;
+}
+
+function stopVoice() {
+  voiceSeq++;            // 令上一段語音的回呼全部作廢
+  listening = false;
+  clearVoiceTimers();
+  const b = document.getElementById('micBtn');
+  if (b) b.classList.remove('on');
+  if (voice) {
+    try {
+      voice.onresult = null;
+      voice.onend = null;
+      voice.onerror = null;
+      voice.abort();
+    } catch (e) { /* 已經結束就忽略 */ }
+    voice = null;
+  }
+}
+
+function say(text) {
+  const el = document.getElementById('voiceHint');
+  if (!el) { alert(text); return; }
+  el.textContent = text;
+  el.style.display = 'block';
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.style.display = 'none'; }, 6000);
+}
+
+function toggleVoice() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn = document.getElementById('micBtn');
+  if (!SR) {
+    say('這個瀏覽器不支援語音輸入。Android 的 Chrome 支援最好；iPhone 的 Safari 多數不支援，請直接打字。');
+    return;
+  }
+  if (listening && voice) {
+    stopVoice();
+    return;
+  }
+  stopVoice();                 // 先清掉上一次殘留的語音物件
+  const seq = ++voiceSeq;      // 這次的識別編號
+  const q = document.getElementById('q');
+  const before = q.value.trim();
+
+  // 靜音 2.2 秒自動結束（Android Chrome 有時不會自己停）；
+  // 另外設 20 秒上限，避免一直開著麥克風。
+  const armSilence = (ms) => {
+    clearTimeout(silenceTimer);
+    silenceTimer = setTimeout(() => {
+      if (voice && listening && seq === voiceSeq) {
+        try { voice.stop(); } catch (e) { /* 已結束 */ }
+      }
+    }, ms);
+  };
+
+  voice = new SR();
+  voice.lang = 'zh-HK';
+  voice.interimResults = true;
+  voice.continuous = false;
+  voice.maxAlternatives = 1;
+
+  voice.onresult = e => {
+    if (seq !== voiceSeq || !listening) return;   // 上一次的語音，丟掉
+    let text = '';
+    for (let i = 0; i < e.results.length; i++) text += e.results[i][0].transcript;
+    q.value = (before ? before + '，' : '') + text;
+    armSilence(2200);
+  };
+  voice.onspeechstart = () => { if (seq === voiceSeq) armSilence(8000); };
+  voice.onspeechend = () => { if (seq === voiceSeq) armSilence(1800); };
+  voice.onend = () => {
+    if (seq !== voiceSeq) return;
+    listening = false;
+    clearVoiceTimers();
+    btn.classList.remove('on');
+    // 手機上 focus 輸入框會彈出鍵盤，蓋住整個畫面；只在桌面才把游標放回去
+    try {
+      if (window.matchMedia('(pointer: fine)').matches) q.focus();
+    } catch (e) { /* 舊瀏覽器沒有 matchMedia 就略過 */ }
+  };
+  voice.onerror = ev => {
+    if (seq !== voiceSeq) return;
+    listening = false;
+    clearVoiceTimers();
+    btn.classList.remove('on');
+    if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed') {
+      alert('瀏覽器未允許使用麥克風。請在網址列左邊的圖示允許麥克風，或直接打字。');
+    } else if (ev.error === 'no-speech') {
+      say('沒有聽到聲音，請靠近一點再說一次。');
+    } else if (ev.error === 'network') {
+      say('語音服務連不上（這個網絡可能封鎖了 Google 語音）。可以先打字。');
+    }
+  };
+
+  try {
+    voice.start();
+    listening = true;
+    btn.classList.add('on');
+    armSilence(8000);                       // 一直沒說話就收線
+    maxTimer = setTimeout(() => {           // 最長 20 秒
+      if (voice && listening && seq === voiceSeq) {
+        try { voice.stop(); } catch (e) { /* 已結束 */ }
+      }
+    }, 20000);
+  } catch (e) {
+    listening = false;
+    btn.classList.remove('on');
+    clearVoiceTimers();
+  }
+}
+
+// ---------------------------------------------------------------- 推薦
+
+async function send(forcedText) {
+  const forced = typeof forcedText === 'string';
+  const text = (forced ? forcedText : q.value).trim();
+  if (!text) return;
+  stopVoice();              // 送出後停止收音，避免舊結果貼回下一次對話
+  lastQuery = text;
+  if (!forced) {
+    q.value = '';
+    bubble(text, 'u');
+  }
+  history.push({ role: 'user', content: text });
+  btn.disabled = true;
+  const box = bubble('正在查找⋯⋯', 'a');
+  const slowTimer = setTimeout(() => {
+    if ((box.textContent || '').startsWith('正在查找')) {
+      box.textContent = '服務可能正在喚醒（免費層首次約需 30–60 秒），請稍等⋯⋯';
+    }
+  }, 6000);
+  try {
+    const body = { message: text, history: history.slice(-6), need: sessionNeed,
+                   only_coupon: onlyCoupon, seen: recommended, weights };
+    if (origin) {
+      body.origin_lat = origin.lat;
+      body.origin_lng = origin.lng;
+      body.origin_label = origin.label;
+    }
+    const r = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { ...authHeader(), 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const j = await readJson(r);
+    box.textContent = j.answer || '（沒有回應）';
+    if (j.need && typeof j.need === 'object') sessionNeed = j.need;
+    history.push({ role: 'assistant', content: j.answer || '' });
+    if (typeof j.wallet === 'number') walletLine(j.wallet);
+
+    if (j.shops && j.shops.length) {
+      j.shops.forEach(s => { if (s && s.name && !recommended.includes(s.name)) recommended.push(s.name); });
+      j.shops.forEach((s, idx) => {
+        const card = document.createElement('div');
+        card.className = 'shopcard';
+        const t = s.times;
+        let times;
+        if (t && t.km >= 0.05) {
+          const bits = [];
+          if (t.walk <= 45) bits.push(`步行 ${t.walk} 分`);
+          bits.push(`公交 ${t.transit} 分`);
+          bits.push(`駕車 ${t.drive} 分`);
+          times = bits.join(' · ') + `（約 ${t.km} 公里）`
+            + (s.coord_source === 'OpenStreetMap' ? '' : '　· 位置為估算');
+        } else if (t) {
+          times = '位置未知（座標與起點重疊），不提供導航';
+        } else {
+          times = '您未提供起點，未計算距離';
+        }
+        const L = s.links || {};
+        const canNav = !!(t && t.km >= 0.05 && L.walk);
+        let acc = '未確定，建議先致電';
+        if (s.stairs_only) acc = '只有樓梯';
+        else if (s.wheelchair === true) acc = '可輪椅進入';
+        else if (s.wheelchair === false) acc = '入口有障礙';
+        card.innerHTML = `<b>${idx === 0 ? '推薦' : '備選'}：${s.name}</b>（${s.area}）
+          <span class="pill ${s.fresh ? 'new' : ''}">${s.fresh ? '新嘗試' : (s.visits ? `去過 ${s.visits} 次` : '未去過')}</span>
+          <div class="times">${times}</div>
+          <div class="times">輪候：${s.wait || '—'}</div>
+          <div class="times">無障礙：${acc}</div>
+          ${canNav ? `<div class="nav4">
+            <a href="${L.walk}" target="_blank" rel="noopener">步行導航</a>
+            <a href="${L.transit}" target="_blank" rel="noopener">公交（巴士／輕軌）</a>
+            <a href="${L.drive}" target="_blank" rel="noopener">駕車</a>
+            ${L.taxi && L.taxi !== L.drive ? `<a href="${L.taxi}" target="_blank" rel="noopener">的士</a>` : ''}
+          </div>` : ''}`;
+
+        const bar = document.createElement('div');
+        bar.className = 'row';
+        bar.style.marginTop = '8px';
+        const checkBtn = document.createElement('button');
+        checkBtn.className = 'ghost';
+        checkBtn.textContent = s.visits ? `我去咗這間（已去 ${s.visits} 次）` : '我去咗這間';
+        checkBtn.onclick = () => checkIn(s.name, checkBtn);
+        bar.appendChild(checkBtn);
+
+        const waitBtn = document.createElement('button');
+        waitBtn.className = 'ghost';
+        waitBtn.textContent = '回報排隊時間';
+        waitBtn.onclick = () => openWait(s.name, card);
+        bar.appendChild(waitBtn);
+        card.appendChild(bar);
+        if (idx === 0 && s.map) {
+          const f = document.createElement('iframe');
+          f.src = s.map;
+          f.loading = 'lazy';
+          card.appendChild(f);
+        }
+        log.appendChild(card);
+      });
+    }
+
+    if ((j.nearby && j.nearby.length) || j.nearby_google) {
+      const box = document.createElement('div');
+      box.className = 'shopcard';
+      const rows = (j.nearby || []).map(n => {
+        const bits = [
+          n.cuisine,
+          n.avg ? `人均 MOP ${n.avg}` : '',
+          n.rating ? `★${n.rating}` : '',
+          n.hours,
+        ].filter(Boolean).join('　');
+        const extra = bits;
+        const link = `https://www.google.com/maps/dir/?api=1&destination=${n.lat},${n.lng}`;
+        const shut = n.open_now === false ? '　<b class="shut">（此刻未營業）</b>' : '';
+        return `<div class="times">${n.name}　步行約 ${n.walk} 分`
+          + (extra ? `　${extra}` : '')
+          + `　<a href="${link}" target="_blank" rel="noopener">地圖</a>${shut}</div>`;
+      }).join('');
+      const more = j.nearby_google
+        ? `<div class="times" style="margin-top:6px"><a href="${j.nearby_google}" target="_blank" rel="noopener">在 Google 地圖看這附近全部餐廳</a>（我的資料庫沒有它們的價錢）</div>`
+        : '';
+      box.innerHTML = '<b>你身邊的餐廳</b>（價錢未核實；資料來自 OpenStreetMap）'
+        + (rows || '<div class="times">500 米內我認得的店不多。</div>')
+        + more;
+      log.appendChild(box);
+      (j.nearby || []).forEach(n => {
+        if (n && n.name && !recommended.includes(n.name)) recommended.push(n.name);
+      });
+    }
+    renderSuggestions(j.suggestions);
+    saveChat();
+  } catch (e) {
+    box.textContent = '無法連接後端，請確認服務已啟動。';
+  } finally {
+    clearTimeout(slowTimer);
+    btn.disabled = false;
+    // 手機上 focus 會彈出鍵盤，送出後不應該再跳回去
+    try {
+      if (window.matchMedia('(pointer: fine)').matches) q.focus();
+    } catch (e) { /* 略過 */ }
+    log.scrollTop = log.scrollHeight;
+  }
+}
+
+function renderSuggestions(items) {
+  if (!Array.isArray(items) || !items.length) return;
+  const wrap = document.createElement('div');
+  wrap.className = 'chips';
+  items.slice(0, 4).forEach(t => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = t;
+    b.onclick = () => { q.value = t; send(); };
+    wrap.appendChild(b);
+  });
+  log.appendChild(wrap);
+}
+
+// ---------------------------------------------------------------- 對話保留
+
+const CHAT_KEY = 'hs_chat_v1';
+
+function collectBubbles() {
+  return Array.from(log.children)
+    .filter(el => el.classList.contains('u') || el.classList.contains('a'))
+    .map(el => ({ cls: el.classList.contains('u') ? 'u' : 'a', text: el.textContent }));
+}
+
+function saveChat() {
+  try {
+    const bubbles = collectBubbles();
+    if (!bubbles.length) { localStorage.removeItem(CHAT_KEY); return; }
+    localStorage.setItem(CHAT_KEY, JSON.stringify({
+      bubbles,
+      history: history.slice(-12),
+      recommended: recommended.slice(-20),
+      need: sessionNeed,
+      savedAt: Date.now(),
+    }));
+  } catch (e) { /* 本機儲存滿了就略過 */ }
+}
+
+function restoreChat() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(CHAT_KEY) || 'null'); } catch (e) { saved = null; }
+  if (!saved || !Array.isArray(saved.bubbles) || !saved.bubbles.length) return;
+  saved.bubbles.forEach(b => bubble(b.text, b.cls === 'u' ? 'u' : 'a'));
+  if (Array.isArray(saved.history)) history = saved.history;
+  if (Array.isArray(saved.recommended)) recommended = saved.recommended.slice();
+  if (saved.need && typeof saved.need === 'object') sessionNeed = saved.need;
+  const note = document.createElement('div');
+  note.className = 'meta';
+  note.style.marginTop = '6px';
+  note.textContent = '（已保留上次對話；推薦卡與地圖要重新查詢才會再出現）';
+  log.appendChild(note);
+  log.scrollTop = log.scrollHeight;
+}
+
+function clearChat() {
+  const has = log.children.length || localStorage.getItem(CHAT_KEY);
+  if (has && !confirm('清空畫面上的對話？這個動作不能復原（券包與偏好不受影響）。')) return;
+  history = [];
+  recommended = [];
+  sessionNeed = {};
+  lastQuery = '';
+  log.innerHTML = '';
+  localStorage.removeItem(CHAT_KEY);
+  q.focus();
+}
+
+function saveOnlyCoupon() {
+  onlyCoupon = document.getElementById('onlyCoupon').checked;
+  localStorage.setItem('hs_only_coupon', onlyCoupon ? '1' : '0');
+}
+
+// ---------------------------------------------------------------- 啟動
+
+document.querySelectorAll('#presets button[data-preset]').forEach(b => {
+  b.addEventListener('click', () => applyPreset(b.dataset.preset));
+});
+
+(async function init() {
+  try {
+    weights = JSON.parse(localStorage.getItem('hs_weights') || 'null') || { ...DEFAULT_W };
+  } catch { weights = { ...DEFAULT_W }; }
+  buildSliders();
+  paintWeights();
+  paintWho();
+  restoreChat();
+
+  const savedOnly = localStorage.getItem('hs_only_coupon') === '1';
+  const cb = document.getElementById('onlyCoupon');
+  if (cb) cb.checked = savedOnly;
+  onlyCoupon = savedOnly;
+
+  try {
+    const saved = JSON.parse(localStorage.getItem('hs_origin') || 'null');
+    if (saved && typeof saved.lat === 'number' && typeof saved.lng === 'number') {
+      setOrigin({ ...saved, source: '上次位置' });
+      document.getElementById('origin').value = (saved.label || '').replace(/附近$/, '');
+    }
+  } catch { /* 忽略壞掉的本機記錄 */ }
+
+  await loadMe();
+  await health();
+  await loadReminders();
+  await syncClock();
+  setInterval(paintClock, 20000);
+  setInterval(syncClock, 300000);
+})();
+</script>
+</body>
+</html>

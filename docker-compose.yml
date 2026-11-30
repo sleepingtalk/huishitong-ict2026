@@ -1,0 +1,26 @@
+# 惠食通：應用 + 自建模型，兩者都跑在同一台伺服器（例如華為雲 ECS）
+# 用法：sudo docker compose up -d --build
+#       sudo docker compose exec ollama ollama pull qwen2.5:3b
+
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PROVIDER: ollama
+      OLLAMA_BASE_URL: http://ollama:11434/v1
+      OLLAMA_MODEL: qwen2.5:3b
+      OLLAMA_VISION_MODEL: ""
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_data:

@@ -1,0 +1,2970 @@
+[
+  {
+    "id": "R001",
+    "name": "黃枝記粥麵",
+    "region": "中區",
+    "area": "議事亭前地",
+    "address": "澳門議事亭前地 17 號地下",
+    "avg": 75,
+    "avg_min": 60,
+    "avg_max": 90,
+    "open": "09:30",
+    "close": "21:00",
+    "ranges": [
+      [
+        570,
+        1260
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "粵式粥麵（竹昇麵、雲吞、生滾粥）",
+    "note": "不設訂位，繁忙時段需取號等位；部分來源指 21:30 關門；21:00 後前往建議先致電",
+    "rating": 3.9,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.194144,
+    "lng": 113.540188,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "黃枝記 粥麵雙絕",
+    "osm_id": "node/4163338992"
+  },
+  {
+    "id": "R002",
+    "name": "陳光記燒臘店",
+    "region": "中區",
+    "area": "南灣",
+    "address": "澳門羅保博士街 19-39 號萬勝大廈地下",
+    "avg": 70,
+    "avg_min": 50,
+    "avg_max": 90,
+    "open": "09:00",
+    "close": "00:00",
+    "ranges": [
+      [
+        540,
+        1440
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": true,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "燒味／粵式快餐（黑椒燒鵝、燒鴨、叉燒）",
+    "note": "只收現金；常要搭檯；只收現金；口味偏鹹，不適合想食清淡的人",
+    "rating": 3.9,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.192176,
+    "lng": 113.541631,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "陳光記燒臘",
+    "osm_id": "node/4230453790"
+  },
+  {
+    "id": "R003",
+    "name": "龍華茶樓",
+    "region": "中區",
+    "area": "紅街市",
+    "address": "澳門罅些喇提督市北街 3 號 2 樓",
+    "avg": 80,
+    "avg_min": 60,
+    "avg_max": 100,
+    "open": "08:00",
+    "close": "14:00",
+    "ranges": [
+      [
+        480,
+        840
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "傳統粵式點心／茶樓",
+    "note": "自助取點心；不設訂位；無兒童椅；不收信用卡；14:00 關門，下午及晚上不能前往",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.205728,
+    "lng": 113.54508,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "龍華茶樓",
+    "osm_id": "way/421036569"
+  },
+  {
+    "id": "R004",
+    "name": "盛記白粥",
+    "region": "中區",
+    "area": "天通街",
+    "address": "澳門天通街 18 號東方花園地下（近新馬路）",
+    "avg": 35,
+    "avg_min": 25,
+    "avg_max": 45,
+    "open": "07:00",
+    "close": "19:00",
+    "ranges": [
+      [
+        420,
+        1140
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": true,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "粥品／小食（白粥、皮蛋瘦肉粥、蘿蔔糕、腸粉）",
+    "note": "座位簡單；不設訂位；舊資料寫天通街 1 號，Google Maps 為 18 號，已更正",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1943,
+    "lng": 113.539,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R005",
+    "name": "祥記麵家",
+    "region": "中區",
+    "area": "福隆新街",
+    "address": "澳門福隆新街 68 號地舖",
+    "avg": 75,
+    "avg_min": 60,
+    "avg_max": 90,
+    "open": "11:30",
+    "close": "21:00",
+    "ranges": [
+      [
+        690,
+        1260
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": true,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "粵式麵食（蝦籽撈麵、竹昇麵）",
+    "note": "只收現金；不設訂位",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.194821,
+    "lng": 113.537488,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "祥記麵家",
+    "osm_id": "node/4164428990"
+  },
+  {
+    "id": "R006",
+    "name": "義順牛奶公司",
+    "region": "中區",
+    "area": "新馬路",
+    "address": "澳門亞美打利庇盧大馬路（新馬路）381 號地下",
+    "avg": 40,
+    "avg_min": 30,
+    "avg_max": 50,
+    "open": "11:00",
+    "close": "21:00",
+    "ranges": [
+      [
+        660,
+        1260
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "甜品／奶類（雙皮燉奶、薑汁撞奶）",
+    "note": "高峰時段要等位；只宜作下午茶或飯後甜品；11:00 才開門，不宜安排早餐",
+    "rating": 3.7,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1936,
+    "lng": 113.5394,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R007",
+    "name": "南屏雅敘",
+    "region": "中區",
+    "area": "十月初五街",
+    "address": "澳門十月初五街 85-87A 號地下",
+    "avg": 55,
+    "avg_min": 40,
+    "avg_max": 70,
+    "open": "06:30",
+    "close": "18:00",
+    "ranges": [
+      [
+        390,
+        1080
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": true,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "舊式茶餐廳（三文治、沙翁、蛋撻）",
+    "note": "只收現金機會高；不設訂位；18:00 關門，晚上不營業",
+    "rating": 4.0,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.198026,
+    "lng": 113.537876,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "南屏雅敘",
+    "osm_id": "node/4230462791"
+  },
+  {
+    "id": "R008",
+    "name": "添發碗仔翅美食",
+    "region": "中區",
+    "area": "福隆新街",
+    "address": "澳門福隆新街 18 號地下",
+    "avg": 90,
+    "avg_min": 60,
+    "avg_max": 120,
+    "open": "12:00",
+    "close": "21:00",
+    "ranges": [
+      [
+        720,
+        1260
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "小食／碗仔翅、湯羹",
+    "note": "只收現金；座位少，高峰要等；價位視乎食材差異大",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1938,
+    "lng": 113.5378,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R009",
+    "name": "佛笑樓",
+    "region": "中區",
+    "area": "福隆新街",
+    "address": "澳門福隆新街 64 號",
+    "avg": 250,
+    "avg_min": 200,
+    "avg_max": 300,
+    "open": "12:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        720,
+        900
+      ],
+      [
+        1050,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜／粵菜（1903 年開業）",
+    "note": "建議訂位；有圓桌；15:00-17:30 休息，不要當作全日營業",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1938,
+    "lng": 113.5378,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R010",
+    "name": "李康記海鮮酒家",
+    "region": "中區",
+    "area": "福隆新街",
+    "address": "澳門福隆新街 33-37 號",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "17:00",
+    "close": "23:00",
+    "ranges": [
+      [
+        1020,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵菜／海鮮",
+    "note": "建議訂位；海鮮按當日來貨，點菜前先問價；只做晚市，中午不營業",
+    "rating": 4.0,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1938,
+    "lng": 113.5378,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R011",
+    "name": "杏香園",
+    "region": "中區",
+    "area": "清平巷",
+    "address": "澳門清平巷 13 號",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "13:30",
+    "close": "00:00",
+    "ranges": [
+      [
+        810,
+        1440
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "糖水／甜品（杏仁茶、芝麻糊）",
+    "note": "只做下午至宵夜；不設訂位；星期四休息；13:30 前未開門",
+    "rating": 4.0,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址、營業時間、休息日",
+    "lat": 22.1928,
+    "lng": 113.5385,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R012",
+    "name": "檸檬車露（大堂巷）",
+    "region": "中區",
+    "area": "大堂巷",
+    "address": "澳門大堂巷 11 號地下（盧家大屋旁）",
+    "avg": 40,
+    "avg_min": 30,
+    "avg_max": 50,
+    "open": "11:00",
+    "close": "23:00",
+    "ranges": [
+      [
+        660,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "意式手拉雪糕",
+    "note": "不作正餐；高峰要排隊；旅遊局寫 12:00-22:30；Google Maps 寫大炮台街 1-B、10:30-21:00；以商戶公布為準，出發前建議致電",
+    "rating": 4.3,
+    "rating_source": "Google Maps",
+    "verified": "△ 地址與時間來源有分歧",
+    "lat": 22.1946,
+    "lng": 113.5405,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R013",
+    "name": "坤記餐室",
+    "region": "中區",
+    "area": "水坑尾",
+    "address": "澳門水坑尾街 264 號百年順大廈地下",
+    "avg": 115,
+    "avg_min": 80,
+    "avg_max": 150,
+    "open": "12:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        720,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "葡國菜／茶餐廳",
+    "note": "老牌餐室；不設訂位",
+    "rating": 3.9,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.194,
+    "lng": 113.543,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R014",
+    "name": "錦華牛雜",
+    "region": "中區",
+    "area": "板樟堂前地",
+    "address": "澳門板樟堂前地 14 號",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "09:00",
+    "close": "01:00",
+    "ranges": [
+      [
+        540,
+        1500
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "街頭小食／牛雜、魚蛋",
+    "note": "只設外賣，適合邊行邊食",
+    "rating": 3.5,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1953,
+    "lng": 113.5398,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R015",
+    "name": "咖哩榮魚旦牛雜",
+    "region": "中區",
+    "area": "板樟堂巷",
+    "address": "澳門板樟堂巷（大堂巷口附近，無門牌）",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "10:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        600,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "街頭小食／咖喱魚蛋、牛雜",
+    "note": "只設外賣；按「板樟堂巷」尋找，近大堂巷口",
+    "rating": 3.3,
+    "rating_source": "Google Maps",
+    "verified": "△ 只有街道名，沒有門牌",
+    "lat": 22.195,
+    "lng": 113.5402,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R016",
+    "name": "瑪嘉烈蛋撻店",
+    "region": "中區",
+    "area": "南灣",
+    "address": "澳門馬統領圍 66 號",
+    "avg": 35,
+    "avg_min": 20,
+    "avg_max": 50,
+    "open": "08:30",
+    "close": "18:00",
+    "ranges": [
+      [
+        510,
+        990
+      ],
+      [
+        600,
+        1080
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡撻／輕食",
+    "note": "排隊多；不作正餐；星期三休息；平日 16:30 關門，晚上不營業",
+    "rating": 3.9,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址、營業時間、休息日",
+    "lat": 22.19,
+    "lng": 113.54,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R017",
+    "name": "沙利文餐廳",
+    "region": "中區",
+    "area": "南灣",
+    "address": "澳門南灣大馬路 512 號",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "11:30",
+    "close": "22:30",
+    "ranges": [
+      [
+        690,
+        930
+      ],
+      [
+        990,
+        1350
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜／粵菜",
+    "note": "老牌餐廳，有圓桌；建議訂位；15:30-16:30 休息，不要當作全日營業",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.19,
+    "lng": 113.54,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R018",
+    "name": "勝利茶餐室",
+    "region": "中區",
+    "area": "營地大街",
+    "address": "澳門營地大街 94 號",
+    "avg": 55,
+    "avg_min": 40,
+    "avg_max": 70,
+    "open": "07:30",
+    "close": "22:00",
+    "ranges": [
+      [
+        450,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "茶餐廳",
+    "note": "老式茶記；不設訂位",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1935,
+    "lng": 113.5375,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R019",
+    "name": "三元粥品專家",
+    "region": "中區",
+    "area": "新馬路",
+    "address": "澳門亞美打利庇盧大馬路 44 號地下",
+    "avg": 40,
+    "avg_min": 30,
+    "avg_max": 50,
+    "open": "08:00",
+    "close": "00:30",
+    "ranges": [
+      [
+        480,
+        660
+      ],
+      [
+        1140,
+        1470
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "粥品",
+    "note": "分早、晚兩市，下午休息；11:00-19:00 休息，不要按「每日營業」理解為全日",
+    "rating": 3.9,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1936,
+    "lng": 113.5394,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R020",
+    "name": "婆仔屋 1601",
+    "region": "中區",
+    "area": "瘋堂斜巷",
+    "address": "澳門瘋堂斜巷 8 號（仁慈堂婆仔屋 B 座）",
+    "avg": 300,
+    "avg_min": 250,
+    "avg_max": 350,
+    "open": "12:00",
+    "close": "22:30",
+    "ranges": [
+      [
+        720,
+        900
+      ],
+      [
+        1080,
+        1350
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜／土生菜",
+    "note": "有露天座位；建議訂位；米芝蓮指南寫 17:30-22:00；旅遊局寫 11:30-24:00；差異大，出發前必須致電",
+    "rating": 4.7,
+    "rating_source": "Google Maps",
+    "verified": "△ 營業時間來源分歧",
+    "lat": 22.1975,
+    "lng": 113.5415,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R021",
+    "name": "雅馨緬甸餐廳",
+    "region": "北區",
+    "area": "三盞燈",
+    "address": "澳門嘉路米耶圓形地栢盧大廈 A 地下（三盞燈圓形地）",
+    "avg": 50,
+    "avg_min": 40,
+    "avg_max": 60,
+    "open": "11:00",
+    "close": "19:30",
+    "ranges": [
+      [
+        660,
+        1170
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "緬甸菜（魚湯粉、椰汁雞麵）",
+    "note": "不設訂位；兒童椅未確定；19:30 關門，晚上不可推薦",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.202454,
+    "lng": 113.54636,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "雅馨緬甸餐廳 (魚湯粉，椰汁雞麵)",
+    "osm_id": "node/4734380822"
+  },
+  {
+    "id": "R022",
+    "name": "三盞燈麵食咖啡室",
+    "region": "北區",
+    "area": "三盞燈",
+    "address": "澳門爹利仙拿姑娘街 45 號地下及閣樓",
+    "avg": 50,
+    "avg_min": 40,
+    "avg_max": 60,
+    "open": "08:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        480,
+        1320
+      ],
+      [
+        600,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "緬甸菜／茶餐廳（魚湯粉、咖喱牛腩薄餅）",
+    "note": "不設訂位；閣樓座位要行樓梯；星期一 10:00 才開門，比其他日遲兩小時",
+    "rating": 4.5,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1995,
+    "lng": 113.543,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R023",
+    "name": "潮館秘製美食（三盞燈店）",
+    "region": "北區",
+    "area": "三盞燈",
+    "address": "澳門飛南第街 34 號輝能大廈地下",
+    "avg": 100,
+    "avg_min": 80,
+    "avg_max": 120,
+    "open": "10:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        600,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "潮州菜（滷味、蠔仔粥）",
+    "note": "建議訂位；評分只有 27 則，代表性較低",
+    "rating": 3.4,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1995,
+    "lng": 113.543,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R024",
+    "name": "馮記三盞燈豬腳姜",
+    "region": "北區",
+    "area": "三盞燈",
+    "address": "澳門飛能便度街 19 號嘉樂花園地下",
+    "avg": 30,
+    "avg_min": 20,
+    "avg_max": 40,
+    "open": "09:30",
+    "close": "20:00",
+    "ranges": [
+      [
+        570,
+        1200
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "街頭小食／豬腳薑、雞蛋",
+    "note": "以外賣為主",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1995,
+    "lng": 113.543,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R025",
+    "name": "東京小食館",
+    "region": "北區",
+    "area": "三盞燈",
+    "address": "澳門爹利仙拿姑娘街 41 號嘉福大廈地下",
+    "avg": 55,
+    "avg_min": 40,
+    "avg_max": 70,
+    "open": "11:00",
+    "close": "21:30",
+    "ranges": [
+      [
+        660,
+        1290
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "緬甸菜／小食（豬腦麵、魚湯粉）",
+    "note": "座位少，高峰要等；評分只有 25 則，代表性較低",
+    "rating": 4.4,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1993,
+    "lng": 113.5429,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R026",
+    "name": "成群小食店",
+    "region": "北區",
+    "area": "三盞燈",
+    "address": "澳門嘉路米耶圓形地 2 號嘉樂花園 D2 地舖",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "06:00",
+    "close": "23:00",
+    "ranges": [
+      [
+        360,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "緬甸菜／小食（魚湯粉）",
+    "note": "不設訂位；座位擠；06:00 開門，適合早餐",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1995,
+    "lng": 113.543,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R027",
+    "name": "權記骨粥",
+    "region": "北區",
+    "area": "沙梨頭",
+    "address": "澳門沙梨頭海邊街（無門牌）",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "15:30",
+    "close": "01:30",
+    "ranges": [
+      [
+        930,
+        1530
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "粥品／小食（骨粥）",
+    "note": "只做下午至宵夜；15:30 前未開門；沿沙梨頭海邊街尋找",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "△ 只有街道名，沒有門牌",
+    "lat": 22.1988,
+    "lng": 113.533,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R028",
+    "name": "永安咖啡室",
+    "region": "北區",
+    "area": "新橋",
+    "address": "澳門馬大臣街 4 號閣仔 B 座地下",
+    "avg": 55,
+    "avg_min": 40,
+    "avg_max": 70,
+    "open": "07:30",
+    "close": "17:30",
+    "ranges": [
+      [
+        450,
+        1050
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "茶餐廳",
+    "note": "只做日市；不設訂位；17:30 關門，晚上不營業",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.199,
+    "lng": 113.538,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R029",
+    "name": "新益食店",
+    "region": "北區",
+    "area": "觀音堂",
+    "address": "澳門觀音堂街 29 號",
+    "avg": 100,
+    "avg_min": 80,
+    "avg_max": 120,
+    "open": "11:30",
+    "close": "04:00",
+    "ranges": [
+      [
+        690,
+        900
+      ],
+      [
+        1080,
+        1680
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵式小炒／宵夜",
+    "note": "宵夜人多；建議訂位；15:00-18:00 休息",
+    "rating": 4.4,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.2005,
+    "lng": 113.5405,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R030",
+    "name": "甜蜜蜜咖啡美食（黑沙環店）",
+    "region": "北區",
+    "area": "黑沙環",
+    "address": "澳門永寧街 165 號灣景園（第一座）地下 E 舖",
+    "avg": 50,
+    "avg_min": 40,
+    "avg_max": 60,
+    "open": "07:00",
+    "close": "18:00",
+    "ranges": [
+      [
+        420,
+        1080
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": true,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "緬甸菜／茶餐廳",
+    "note": "晚上不營業；兒童椅未確定；評分只有 4 則，代表性很低，不宜用來判斷質素；18:00 關門",
+    "rating": 2.3,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.2065,
+    "lng": 113.547,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R031",
+    "name": "好世界酒樓",
+    "region": "北區",
+    "area": "台山",
+    "address": "澳門巴波沙大馬路新城市商業中心第 1 座 3 樓",
+    "avg": 125,
+    "avg_min": 100,
+    "avg_max": 150,
+    "open": "08:30",
+    "close": "23:00",
+    "ranges": [
+      [
+        510,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵菜酒樓／點心",
+    "note": "可訂位；有大圓桌；08:30-23:00 連續營業；舊資料的午市休息時段已不適用",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.2068,
+    "lng": 113.5468,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R032",
+    "name": "一哥美食（水蟹粥）",
+    "region": "北區",
+    "area": "黑沙環",
+    "address": "澳門黑沙環第七街 8 號 C-D 舖",
+    "avg": 125,
+    "avg_min": 100,
+    "avg_max": 150,
+    "open": "18:00",
+    "close": "03:00",
+    "ranges": [
+      [
+        1080,
+        1620
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "粵式小炒／水蟹粥",
+    "note": "宵夜排隊；建議訂位；18:00 才開門，中午不營業",
+    "rating": 4.4,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.2065,
+    "lng": 113.547,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R033",
+    "name": "祐漢小販大樓熟食中心",
+    "region": "北區",
+    "area": "祐漢",
+    "address": "澳門市場街祐漢小販大樓",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "07:00",
+    "close": "21:00",
+    "ranges": [
+      [
+        420,
+        1260
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "熟食中心／多檔小食",
+    "note": "多檔共用座位；只收現金機會高；各檔營業時間不一，以現場為準",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.2095,
+    "lng": 113.5495,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R034",
+    "name": "新鴻發咖啡美食",
+    "region": "北區",
+    "area": "高士德",
+    "address": "澳門賈伯樂提督街 55 號富明樓 A 地下",
+    "avg": 55,
+    "avg_min": 40,
+    "avg_max": 70,
+    "open": "06:00",
+    "close": "18:00",
+    "ranges": [
+      [
+        360,
+        1080
+      ],
+      [
+        390,
+        1080
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": true,
+    "kids_chair": null,
+    "taste": "",
+    "why": "茶餐廳",
+    "note": "只做日市；不設訂位；18:00 關門，晚上不營業",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.201036,
+    "lng": 113.544469,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "新鴻發咖啡美食",
+    "osm_id": "node/13805753286"
+  },
+  {
+    "id": "R035",
+    "name": "老記粥麵",
+    "region": "北區",
+    "area": "筷子基",
+    "address": "澳門和樂大馬路 12-H 號地下",
+    "avg": 80,
+    "avg_min": 60,
+    "avg_max": 100,
+    "open": "18:00",
+    "close": "03:00",
+    "ranges": [
+      [
+        1080,
+        1620
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "粥麵（水蟹粥、竹昇麵）",
+    "note": "宵夜人多；建議訂位；18:00 才開門，中午不營業",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.201,
+    "lng": 113.5375,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R036",
+    "name": "新龍記",
+    "region": "北區",
+    "area": "沙梨頭",
+    "address": "澳門沙梨頭南街 5-39 號地下",
+    "avg": 55,
+    "avg_min": 40,
+    "avg_max": 70,
+    "open": "07:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        420,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "麵食／茶餐廳",
+    "note": "不設訂位",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1988,
+    "lng": 113.533,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R037",
+    "name": "沙梨頭街市",
+    "region": "北區",
+    "area": "沙梨頭",
+    "address": "澳門爹美刁施拿地大馬路 230 號 2 樓",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "07:00",
+    "close": "19:00",
+    "ranges": [
+      [
+        420,
+        1140
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "街市熟食／多檔",
+    "note": "多檔共用座位；只收現金機會高",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1988,
+    "lng": 113.533,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R038",
+    "name": "六記粥麵",
+    "region": "北區",
+    "area": "沙梨頭",
+    "address": "澳門仁慕巷 1-D 號地下",
+    "avg": 80,
+    "avg_min": 60,
+    "avg_max": 100,
+    "open": "12:30",
+    "close": "23:00",
+    "ranges": [
+      [
+        750,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "粥麵（竹昇麵、水餃、水蟹粥）",
+    "note": "高峰要等位；不設訂位；仁慕巷位於沙梨頭，按行政區歸北區",
+    "rating": 4.0,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.20098,
+    "lng": 113.537152,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "六記粥麵",
+    "osm_id": "node/4298669593"
+  },
+  {
+    "id": "R039",
+    "name": "船屋葡國餐廳",
+    "region": "南區",
+    "area": "媽閣",
+    "address": "澳門媽閣河邊新街 289 號 A 地下",
+    "avg": 185,
+    "avg_min": 150,
+    "avg_max": 220,
+    "open": "12:30",
+    "close": "22:30",
+    "ranges": [
+      [
+        750,
+        900
+      ],
+      [
+        1110,
+        1350
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜",
+    "note": "建議訂位；兒童椅未確定；Google Maps 未顯示地址欄，地址取旅遊局資料；15:00-18:30 休息",
+    "rating": 4.3,
+    "rating_source": "Google Maps",
+    "verified": "✓ 營業時間與休息日",
+    "lat": 22.187165,
+    "lng": 113.531225,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "船屋葡國餐廳",
+    "osm_id": "node/4537880192"
+  },
+  {
+    "id": "R040",
+    "name": "贏到粥",
+    "region": "南區",
+    "area": "下環",
+    "address": "澳門航海學校街 104-124 號豐順新邨第 3 座地下 M、K 舖",
+    "avg": 250,
+    "avg_min": 200,
+    "avg_max": 300,
+    "open": "16:00",
+    "close": "01:00",
+    "ranges": [
+      [
+        960,
+        1500
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "順德菜／粥底火鍋（卜卜蜆）",
+    "note": "必須訂位；以大圓桌為主；舊資料寫河邊新街 278 號，已按 Google Maps 更正為航海學校街；16:00 才開門",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.188,
+    "lng": 113.535,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R041",
+    "name": "亞利咖喱屋",
+    "region": "南區",
+    "area": "西灣",
+    "address": "澳門西灣民國大馬路 4K 號地下",
+    "avg": 125,
+    "avg_min": 100,
+    "avg_max": 150,
+    "open": "12:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        720,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": false,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "土生葡國菜",
+    "note": "有戶外座；必須訂位；兒童椅未確定；22:00 關門，21:30 後不宜前往",
+    "rating": 4.3,
+    "rating_source": "Google Maps",
+    "verified": "✓ 營業時間；△ 台階情況屬現場觀察",
+    "lat": 22.1872,
+    "lng": 113.5332,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R042",
+    "name": "下環街市熟食中心",
+    "region": "南區",
+    "area": "下環",
+    "address": "澳門李加祿街下環街市 2 樓",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "07:00",
+    "close": "20:00",
+    "ranges": [
+      [
+        420,
+        1200
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "熟食中心／多檔小食",
+    "note": "多檔共用座位；只收現金機會高；各檔營業時間不一，只能答「街市開放時間」",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與開放時間",
+    "lat": 22.188,
+    "lng": 113.535,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R043",
+    "name": "富豪海鮮酒家",
+    "region": "南區",
+    "area": "新口岸",
+    "address": "澳門羅理基博士大馬路 70-106 號富豪酒店 5 樓",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "08:00",
+    "close": "00:00",
+    "ranges": [
+      [
+        480,
+        1440
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": true,
+    "taste": "",
+    "why": "粵菜海鮮酒家／點心",
+    "note": "可訂位；有大圓桌",
+    "rating": 4.5,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1885,
+    "lng": 113.548,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R044",
+    "name": "萬豪軒",
+    "region": "南區",
+    "area": "新口岸",
+    "address": "澳門長崎街新口岸地下、1 樓及 2 樓",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "09:00",
+    "close": "00:00",
+    "ranges": [
+      [
+        540,
+        900
+      ],
+      [
+        1080,
+        1440
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵菜酒樓／點心",
+    "note": "可訂位；有大圓桌；15:00-18:00 休息",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1885,
+    "lng": 113.548,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R045",
+    "name": "澳門旅遊塔 360° 旋轉餐廳",
+    "region": "南區",
+    "area": "西灣",
+    "address": "澳門觀光塔前地澳門旅遊塔 60 樓",
+    "avg": 375,
+    "avg_min": 300,
+    "avg_max": 450,
+    "open": "11:30",
+    "close": "22:00",
+    "ranges": [
+      [
+        690,
+        780
+      ],
+      [
+        810,
+        900
+      ],
+      [
+        930,
+        1050
+      ],
+      [
+        1080,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "自助餐／國際菜",
+    "note": "必須訂位；分時段入座；分四個時段，遲到可能不能入座；人均高，四人預算容易超支",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.187,
+    "lng": 113.533,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R046",
+    "name": "陸軍俱樂部餐廳",
+    "region": "南區",
+    "area": "南灣",
+    "address": "澳門南灣大馬路 975 號陸軍俱樂部",
+    "avg": 250,
+    "avg_min": 200,
+    "avg_max": 300,
+    "open": "12:30",
+    "close": "22:00",
+    "ranges": [
+      [
+        750,
+        885
+      ],
+      [
+        1110,
+        1320
+      ],
+      [
+        720,
+        900
+      ],
+      [
+        1110,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜／土生菜",
+    "note": "建議訂位；服裝要求未確定；平日午市 14:45 結束，14:00 後不宜前往",
+    "rating": 4.3,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.19,
+    "lng": 113.54,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R047",
+    "name": "凱峯魚湯米線",
+    "region": "南區",
+    "area": "皇朝",
+    "address": "澳門布魯塞爾街 89 號地下",
+    "avg": 50,
+    "avg_min": 40,
+    "avg_max": 60,
+    "open": "11:00",
+    "close": "21:00",
+    "ranges": [
+      [
+        660,
+        1260
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "米線／魚湯",
+    "note": "可外賣；不設訂位；評分只有 13 則；舊資料地址為富達花園，已更正為布魯塞爾街 89 號",
+    "rating": 3.7,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.188,
+    "lng": 113.553,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R048",
+    "name": "聯邦大酒樓",
+    "region": "南區",
+    "area": "新口岸",
+    "address": "澳門山邊街 16-28 號新口岸 5 樓",
+    "avg": 140,
+    "avg_min": 100,
+    "avg_max": 180,
+    "open": "08:00",
+    "close": "23:00",
+    "ranges": [
+      [
+        480,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵菜酒樓／點心",
+    "note": "可訂位；有大圓桌",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1885,
+    "lng": 113.548,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R049",
+    "name": "順軒海鮮火鍋酒家",
+    "region": "南區",
+    "area": "皇朝",
+    "address": "澳門皇朝區天鑽大廈雅詩閣酒店 1 樓",
+    "avg": 250,
+    "avg_min": 200,
+    "avg_max": 300,
+    "open": "11:30",
+    "close": "22:00",
+    "ranges": [
+      [
+        690,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "粵菜海鮮／火鍋",
+    "note": "可訂位；有圓桌",
+    "rating": 4.4,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.188,
+    "lng": 113.553,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R050",
+    "name": "帝濠軒",
+    "region": "南區",
+    "area": "新口岸",
+    "address": "澳門上海街 51 號／北京街 106-1 號帝濠酒店 1 樓",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "11:30",
+    "close": "23:30",
+    "ranges": [
+      [
+        690,
+        1410
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵菜酒樓／點心",
+    "note": "可訂位；有大圓桌",
+    "rating": 4.0,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1885,
+    "lng": 113.548,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R051",
+    "name": "金龍軒",
+    "region": "南區",
+    "area": "新口岸",
+    "address": "澳門馬六甲街 17-103 號金龍酒店主樓 4 樓",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "11:00",
+    "close": "23:00",
+    "ranges": [
+      [
+        660,
+        900
+      ],
+      [
+        1080,
+        1380
+      ],
+      [
+        600,
+        900
+      ],
+      [
+        1080,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵菜酒樓／點心",
+    "note": "可訂位；評分只有 20 則，代表性較低",
+    "rating": 4.3,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1885,
+    "lng": 113.548,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R052",
+    "name": "永利軒（Wing Lei）",
+    "region": "南區",
+    "area": "南灣",
+    "address": "澳門仙德麗街永利澳門",
+    "avg": 500,
+    "avg_min": 400,
+    "avg_max": 600,
+    "open": "11:30",
+    "close": "23:00",
+    "ranges": [
+      [
+        690,
+        900
+      ],
+      [
+        1080,
+        1380
+      ],
+      [
+        630,
+        930
+      ],
+      [
+        1080,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵菜（米芝蓮）",
+    "note": "必須訂位；服裝要求未確定；人均高，不適合四人 MOP 400 預算",
+    "rating": 4.5,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.19,
+    "lng": 113.54,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R053",
+    "name": "8餐廳（The Eight）",
+    "region": "南區",
+    "area": "新口岸",
+    "address": "澳門新葡京酒店 2 樓",
+    "avg": 650,
+    "avg_min": 500,
+    "avg_max": 800,
+    "open": "11:30",
+    "close": "22:00",
+    "ranges": [
+      [
+        690,
+        900
+      ],
+      [
+        1080,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵菜／點心（米芝蓮三星）",
+    "note": "必須訂位；星期一休息；人均極高",
+    "rating": 4.5,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址、營業時間、休息日",
+    "lat": 22.1885,
+    "lng": 113.548,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R054",
+    "name": "日夜咖啡室",
+    "region": "南區",
+    "area": "新口岸",
+    "address": "澳門新葡京酒店 U2 樓",
+    "avg": 150,
+    "avg_min": 100,
+    "avg_max": 200,
+    "open": "00:00",
+    "close": "00:00",
+    "ranges": [
+      [
+        0,
+        1440
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "茶餐廳／粥麵（24 小時）",
+    "note": "24 小時；不設訂位；南區少數深夜仍營業的堂食選擇",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1885,
+    "lng": 113.548,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R055",
+    "name": "葡京日麗",
+    "region": "南區",
+    "area": "南灣",
+    "address": "澳門葡京路 2 號葡京酒店東翼 2 樓",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "11:30",
+    "close": "22:30",
+    "ranges": [
+      [
+        690,
+        900
+      ],
+      [
+        1080,
+        1350
+      ],
+      [
+        630,
+        900
+      ],
+      [
+        1080,
+        1350
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵菜／點心",
+    "note": "可訂位",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.19,
+    "lng": 113.54,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R056",
+    "name": "金殿堂（Jade Dragon）",
+    "region": "南區",
+    "area": "新口岸",
+    "address": "澳門孫逸仙大馬路 1101 號美高梅 1 樓（L2）",
+    "avg": 500,
+    "avg_min": 400,
+    "avg_max": 600,
+    "open": "12:00",
+    "close": "22:30",
+    "ranges": [
+      [
+        720,
+        900
+      ],
+      [
+        1080,
+        1350
+      ],
+      [
+        660,
+        900
+      ],
+      [
+        1080,
+        1350
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "粵菜（米芝蓮）",
+    "note": "必須訂位；評分 58 則但達 4.7，質素高；人均高",
+    "rating": 4.7,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1885,
+    "lng": 113.548,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R057",
+    "name": "大廚（The Kitchen）",
+    "region": "南區",
+    "area": "新口岸",
+    "address": "澳門新葡京酒店 3 樓",
+    "avg": 400,
+    "avg_min": 300,
+    "avg_max": 500,
+    "open": "12:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        720,
+        900
+      ],
+      [
+        1080,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "扒房／西餐",
+    "note": "必須訂位；星期三休息；評分只有 25 則",
+    "rating": 3.7,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址、營業時間、休息日",
+    "lat": 22.1885,
+    "lng": 113.548,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R058",
+    "name": "誠昌飯店",
+    "region": "氹仔",
+    "area": "官也街",
+    "address": "澳門氹仔官也街 28-30 號",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "12:00",
+    "close": "23:30",
+    "ranges": [
+      [
+        720,
+        1410
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "粵菜／海鮮（水蟹粥）",
+    "note": "多為圓桌，可能要搭檯；建議訂位；Google Maps 顯示官也街 24 號、11:30 開，與商戶及旅遊局不同；11:30-12:00 能否入座建議先致電",
+    "rating": 3.6,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間（以商戶為準）",
+    "lat": 22.153772,
+    "lng": 113.556821,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "誠昌飯店",
+    "osm_id": "node/13713922777"
+  },
+  {
+    "id": "R059",
+    "name": "莫義記",
+    "region": "氹仔",
+    "area": "官也街",
+    "address": "澳門氹仔官也街 9 號 A 舖",
+    "avg": 30,
+    "avg_min": 20,
+    "avg_max": 40,
+    "open": "09:00",
+    "close": "23:00",
+    "ranges": [
+      [
+        540,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "甜品／雪糕（大菜糕、榴槤雪糕、木糠布甸）",
+    "note": "不作正餐；只設外賣",
+    "rating": 3.6,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1536,
+    "lng": 113.5583,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R060",
+    "name": "晃記餅家",
+    "region": "氹仔",
+    "area": "官也街",
+    "address": "澳門氹仔官也街 14 號地舖",
+    "avg": 55,
+    "avg_min": 30,
+    "avg_max": 80,
+    "open": "09:00",
+    "close": "20:00",
+    "ranges": [
+      [
+        540,
+        1200
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "傳統餅食／手信（杏仁餅、老婆餅、肉切酥）",
+    "note": "只供外賣，非用餐點；星期三休息；20:00 關門",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址、營業時間、休息日",
+    "lat": 22.1536,
+    "lng": 113.5583,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R061",
+    "name": "大利來記豬扒包",
+    "region": "氹仔",
+    "area": "官也街",
+    "address": "澳門氹仔告利雅施利華街（無門牌）",
+    "avg": 50,
+    "avg_min": 40,
+    "avg_max": 60,
+    "open": "09:00",
+    "close": "18:30",
+    "ranges": [
+      [
+        540,
+        1110
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "豬扒包／小食",
+    "note": "高峰排隊；只宜小食；18:30 關門，晚上不營業",
+    "rating": 3.7,
+    "rating_source": "Google Maps",
+    "verified": "△ 地址只有街道名，沒有門牌",
+    "lat": 22.1536,
+    "lng": 113.5583,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R062",
+    "name": "英記餅家（官也街店）",
+    "region": "氹仔",
+    "area": "官也街",
+    "address": "澳門氹仔官也街 17 號",
+    "avg": 55,
+    "avg_min": 30,
+    "avg_max": 80,
+    "open": "10:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        600,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "餅食／手信",
+    "note": "只供外賣，非用餐點；評分只有 36 則",
+    "rating": 4.6,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1536,
+    "lng": 113.5583,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R063",
+    "name": "山度士葡式餐廳（O Santos）",
+    "region": "氹仔",
+    "area": "官也街",
+    "address": "澳門氹仔官也街 20 號明珠大廈地下",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "12:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        720,
+        900
+      ],
+      [
+        1110,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜",
+    "note": "建議訂位；15:00-18:30 休息",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址、營業時間、休息日",
+    "lat": 22.1536,
+    "lng": 113.5583,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R064",
+    "name": "檸檬車露（官也街店）",
+    "region": "氹仔",
+    "area": "地堡街",
+    "address": "澳門氹仔地堡街 115 號泉福新邨第二座偉圖閣 J 舖",
+    "avg": 40,
+    "avg_min": 30,
+    "avg_max": 50,
+    "open": "12:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        720,
+        1320
+      ],
+      [
+        780,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "意式手拉雪糕",
+    "note": "不作正餐；高峰要排隊；星期三 13:00 才開門",
+    "rating": 4.3,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1542,
+    "lng": 113.5565,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R065",
+    "name": "老Day牛雜",
+    "region": "氹仔",
+    "area": "木鐸街",
+    "address": "澳門氹仔木鐸街 38 號地下",
+    "avg": 50,
+    "avg_min": 40,
+    "avg_max": 60,
+    "open": "11:00",
+    "close": "20:00",
+    "ranges": [
+      [
+        660,
+        1200
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "街頭小食／牛雜",
+    "note": "只設外賣",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.154,
+    "lng": 113.5575,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R066",
+    "name": "木偶葡國餐廳",
+    "region": "氹仔",
+    "area": "消防局前地",
+    "address": "澳門氹仔消防局前地（無門牌）",
+    "avg": 250,
+    "avg_min": 200,
+    "avg_max": 300,
+    "open": "11:45",
+    "close": "22:30",
+    "ranges": [
+      [
+        705,
+        1350
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜",
+    "note": "建議訂位；遊客多；評分 3.4，質素一般",
+    "rating": 3.4,
+    "rating_source": "Google Maps",
+    "verified": "△ 地址只有「消防局前地」，沒有門牌",
+    "lat": 22.1539,
+    "lng": 113.559,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R067",
+    "name": "小飛象葡國餐",
+    "region": "氹仔",
+    "area": "地堡街",
+    "address": "澳門氹仔地堡街 312 號喜來登廣場地下 A 舖",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "11:50",
+    "close": "23:00",
+    "ranges": [
+      [
+        710,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜",
+    "note": "可訂位；座位較多",
+    "rating": 3.9,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1542,
+    "lng": 113.5565,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R068",
+    "name": "葡薏園（Tapas de Portugal）",
+    "region": "氹仔",
+    "area": "木鐸街",
+    "address": "澳門氹仔木鐸街 22-A 號地下",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "11:30",
+    "close": "22:30",
+    "ranges": [
+      [
+        690,
+        1350
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "新派葡式／Tapas",
+    "note": "建議訂位",
+    "rating": 4.4,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.154,
+    "lng": 113.5575,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R069",
+    "name": "新好利咖啡餅店",
+    "region": "氹仔",
+    "area": "地堡街",
+    "address": "澳門氹仔地堡街 13-14 號地下",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "07:15",
+    "close": "18:15",
+    "ranges": [
+      [
+        435,
+        1095
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "茶餐廳／餅食（豬扒包、蛋撻）",
+    "note": "只做日市；18:15 關門，晚上不營業",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1542,
+    "lng": 113.5565,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R070",
+    "name": "沙度娜",
+    "region": "氹仔",
+    "area": "地堡街",
+    "address": "澳門氹仔地堡街 183-189 號地下",
+    "avg": 35,
+    "avg_min": 20,
+    "avg_max": 50,
+    "open": "11:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        660,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "甜品／木糠布甸",
+    "note": "不作正餐",
+    "rating": 3.4,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1542,
+    "lng": 113.5565,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R071",
+    "name": "咖喱全",
+    "region": "氹仔",
+    "area": "地堡街",
+    "address": "澳門氹仔地堡街泉福新邨第三座 H 座地下",
+    "avg": 55,
+    "avg_min": 40,
+    "avg_max": 70,
+    "open": "11:00",
+    "close": "21:30",
+    "ranges": [
+      [
+        660,
+        1290
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "咖喱麵食／小食",
+    "note": "不設訂位",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1542,
+    "lng": 113.5565,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R072",
+    "name": "氹仔市政街市",
+    "region": "氹仔",
+    "area": "地堡街",
+    "address": "澳門氹仔地堡街氹仔市政街市",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "08:30",
+    "close": "20:30",
+    "ranges": [
+      [
+        510,
+        1230
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "街市熟食／多檔",
+    "note": "多檔共用座位；只收現金機會高；各檔營業時間不一",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與開放時間",
+    "lat": 22.1542,
+    "lng": 113.5565,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R073",
+    "name": "安東尼奧餐廳（António）",
+    "region": "氹仔",
+    "area": "木鐸街",
+    "address": "澳門氹仔木鐸街 18 號 18-BA 地下",
+    "avg": 250,
+    "avg_min": 200,
+    "avg_max": 300,
+    "open": "11:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        660,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜",
+    "note": "建議訂位；舊資料寫 12:00-22:30，已更正為 11:00-22:00",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.154,
+    "lng": 113.5575,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R074",
+    "name": "世記咖啡（氹仔堂食店）",
+    "region": "氹仔",
+    "area": "柯打蘇沙街",
+    "address": "澳門氹仔柯打蘇沙街 37 號地下",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "10:00",
+    "close": "19:00",
+    "ranges": [
+      [
+        600,
+        1140
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "咖啡／豬扒包／輕食",
+    "note": "只做日市；舊資料寫「世紀咖啡、消防局前地 1 號」；Google 為「世記咖啡」柯打蘇沙街 37 號，已更正",
+    "rating": 4.3,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1545,
+    "lng": 113.5588,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R075",
+    "name": "興記咖啡室",
+    "region": "氹仔",
+    "area": "柯打蘇沙街",
+    "address": "澳門氹仔柯打蘇沙街 18 號地下",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "07:00",
+    "close": "18:00",
+    "ranges": [
+      [
+        420,
+        1080
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "舊式冰室／茶餐廳",
+    "note": "只做日市；18:00 關門，晚上不營業",
+    "rating": 3.9,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1545,
+    "lng": 113.5588,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R076",
+    "name": "喜蓮咖啡",
+    "region": "氹仔",
+    "area": "飛能便度街",
+    "address": "澳門氹仔飛能便度街 84 號南龍花園地下",
+    "avg": 55,
+    "avg_min": 40,
+    "avg_max": 70,
+    "open": "07:30",
+    "close": "20:30",
+    "ranges": [
+      [
+        450,
+        1230
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "茶餐廳",
+    "note": "座位較密；兒童椅未確定；星期一休息",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址、營業時間、休息日",
+    "lat": 22.156461,
+    "lng": 113.559572,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "喜蓮咖啡麵食 (牛尾湯通粉)",
+    "osm_id": "node/4733771822"
+  },
+  {
+    "id": "R077",
+    "name": "旺記咖啡",
+    "region": "氹仔",
+    "area": "告利雅施利華街",
+    "address": "澳門氹仔告利雅施利華街 60 號地下",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "07:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        420,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "咖啡／輕食",
+    "note": "地下以外賣為主；舊資料寫 07:00-20:00，已更正為 22:00 關門",
+    "rating": 3.8,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1575,
+    "lng": 113.5585,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R078",
+    "name": "熊貓葡國餐廳",
+    "region": "氹仔",
+    "area": "施督憲正街",
+    "address": "澳門氹仔施督憲正街 4-8 號",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "11:30",
+    "close": "22:00",
+    "ranges": [
+      [
+        690,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜",
+    "note": "建議訂位；Google Maps 未顯示地址欄，地址取旅遊局",
+    "rating": 3.9,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1552,
+    "lng": 113.5568,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R079",
+    "name": "阿曼諾葡國餐廳",
+    "region": "氹仔",
+    "area": "飛能便度街",
+    "address": "澳門氹仔飛能便度街 84-100 號地下",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "12:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        720,
+        900
+      ],
+      [
+        1080,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜",
+    "note": "建議訂位；15:00-18:00 休息",
+    "rating": 4.4,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址、營業時間、休息日",
+    "lat": 22.156,
+    "lng": 113.556,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R080",
+    "name": "老牌車厘哥夫",
+    "region": "氹仔",
+    "area": "地堡街",
+    "address": "澳門氹仔地堡街 22 號地下",
+    "avg": 35,
+    "avg_min": 20,
+    "avg_max": 50,
+    "open": "11:00",
+    "close": "21:30",
+    "ranges": [
+      [
+        660,
+        1290
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "餅食／甜品",
+    "note": "不作正餐；評分只有 15 則",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1542,
+    "lng": 113.5565,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R081",
+    "name": "安德魯餅店（路環本店）",
+    "region": "路環",
+    "area": "戴紳禮街",
+    "address": "澳門路環戴紳禮街 1 號地下",
+    "avg": 35,
+    "avg_min": 20,
+    "avg_max": 50,
+    "open": "07:00",
+    "close": "21:00",
+    "ranges": [
+      [
+        420,
+        1260
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": true,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡撻／咖啡／輕食",
+    "note": "以外賣為主；無兒童椅資料；另有安德魯咖啡店，地址不同，勿混淆",
+    "rating": 4.5,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1178,
+    "lng": 113.5513,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R082",
+    "name": "陳勝記",
+    "region": "路環",
+    "area": "計單奴街",
+    "address": "澳門路環計單奴街 21 號地下",
+    "avg": 230,
+    "avg_min": 200,
+    "avg_max": 260,
+    "open": "12:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        720,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": true,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "粵菜／海鮮（陳皮鴨）",
+    "note": "招牌陳皮鴨須提前一天預訂；建議訂位；舊資料寫 11:30-14:30、18:00-22:30，已更正為連續 12:00-22:00",
+    "rating": 3.9,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.116798,
+    "lng": 113.551336,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "陳勝記 (陳皮鴨)",
+    "osm_id": "node/4733805125"
+  },
+  {
+    "id": "R083",
+    "name": "雅憩花園餐廳",
+    "region": "路環",
+    "area": "計單奴街",
+    "address": "澳門路環計單奴街 8 號豐裕閣地下",
+    "avg": 150,
+    "avg_min": 100,
+    "avg_max": 200,
+    "open": "12:00",
+    "close": "01:00",
+    "ranges": [
+      [
+        720,
+        1500
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "清淡",
+    "why": "葡國菜／粵菜",
+    "note": "建議訂位；兒童椅未確定；營業至 01:00，是路環少數有宵夜的選擇",
+    "rating": 4.1,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.117048,
+    "lng": 113.551249,
+    "coord_source": "OpenStreetMap",
+    "osm_name": "雅憩花園餐廳 (原個菠蘿焗海鮮飯)",
+    "osm_id": "node/4733805124"
+  },
+  {
+    "id": "R084",
+    "name": "法蘭度餐廳",
+    "region": "路環",
+    "area": "黑沙海灘",
+    "address": "澳門路環黑沙海灘 9 號地下",
+    "avg": 215,
+    "avg_min": 180,
+    "avg_max": 250,
+    "open": "12:00",
+    "close": "21:30",
+    "ranges": [
+      [
+        720,
+        1290
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": true,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜",
+    "note": "旺季及假日必須訂位，walk-in 常要等 20-40 分鐘；炭燒味濃、偏鹹，長者宜要求少鹽",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.117,
+    "lng": 113.568,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R085",
+    "name": "里斯本地帶餐廳",
+    "region": "路環",
+    "area": "水鴨街",
+    "address": "澳門路環水鴨街 8 號地下",
+    "avg": 250,
+    "avg_min": 200,
+    "avg_max": 300,
+    "open": "12:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        720,
+        900
+      ],
+      [
+        1110,
+        1320
+      ],
+      [
+        720,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜",
+    "note": "建議訂位；平日 15:00-18:30 休息；週末全日營業",
+    "rating": 4.4,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.118,
+    "lng": 113.552,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R086",
+    "name": "輝記美食茶座",
+    "region": "路環",
+    "area": "打纜街",
+    "address": "澳門路環打纜街 33-37 號地下",
+    "avg": 45,
+    "avg_min": 30,
+    "avg_max": 60,
+    "open": "07:00",
+    "close": "18:00",
+    "ranges": [
+      [
+        420,
+        1080
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "茶餐廳／粉麵",
+    "note": "只做日市；星期六休息；18:00 關門",
+    "rating": 3.9,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址、營業時間、休息日",
+    "lat": 22.1175,
+    "lng": 113.5505,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R087",
+    "name": "路環碼頭麵館",
+    "region": "路環",
+    "area": "船人街",
+    "address": "澳門路環船人街 116 號地下",
+    "avg": 55,
+    "avg_min": 40,
+    "avg_max": 70,
+    "open": "08:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        480,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "濃味",
+    "why": "港式粉麵／米線",
+    "note": "不設訂位",
+    "rating": 4.3,
+    "rating_source": "Google Maps",
+    "verified": "✓ 地址與營業時間",
+    "lat": 22.1172,
+    "lng": 113.5498,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R088",
+    "name": "美麗華餐廳",
+    "region": "路環",
+    "area": "黑沙海灘",
+    "address": "澳門路環黑沙海灘東北區（黑沙海灘旁）",
+    "avg": 200,
+    "avg_min": 150,
+    "avg_max": 250,
+    "open": "11:00",
+    "close": "23:00",
+    "ranges": [
+      [
+        660,
+        1320
+      ],
+      [
+        660,
+        1380
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜／粵菜",
+    "note": "旺季建議訂位；地址只有「黑沙海灘東北區」，建議致電",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "△ 地址沒有門牌；營業時間已核對",
+    "lat": 22.117,
+    "lng": 113.568,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R089",
+    "name": "番茄屋葡式美食",
+    "region": "路環",
+    "area": "斜巷",
+    "address": "澳門路環斜巷 4 號（近天后廟）",
+    "avg": 140,
+    "avg_min": 100,
+    "avg_max": 180,
+    "open": "11:00",
+    "close": "21:30",
+    "ranges": [
+      [
+        660,
+        1260
+      ],
+      [
+        660,
+        1290
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡式美食",
+    "note": "建議訂位；中文門牌待確認",
+    "rating": 4.2,
+    "rating_source": "Google Maps",
+    "verified": "△ 地址由英文「Macau Inclined Lane 4 號」翻譯，建議致電",
+    "lat": 22.1172,
+    "lng": 113.5508,
+    "coord_source": "estimate"
+  },
+  {
+    "id": "R090",
+    "name": "竹灣酒店餐廳（Pousada de Coloane）",
+    "region": "路環",
+    "area": "竹灣",
+    "address": "澳門路環竹灣海灘旁竹灣酒店",
+    "avg": 250,
+    "avg_min": 200,
+    "avg_max": 300,
+    "open": "08:00",
+    "close": "22:00",
+    "ranges": [
+      [
+        480,
+        600
+      ],
+      [
+        720,
+        1320
+      ]
+    ],
+    "rest": [],
+    "stairs_only": false,
+    "wheelchair": null,
+    "kids_chair": null,
+    "taste": "",
+    "why": "葡國菜",
+    "note": "建議訂位；有露天平台；Google Maps 只有酒店頁，沒有餐廳獨立的營業時間與評分",
+    "rating": null,
+    "rating_source": "Google Maps",
+    "verified": "✓ 營業時間（旅遊局）；△ 評分未提供",
+    "lat": 22.1215,
+    "lng": 113.561,
+    "coord_source": "estimate"
+  }
+]

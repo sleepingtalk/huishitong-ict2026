@@ -1,0 +1,26 @@
+# 每 10 分鐘 ping 一次，避免 Render 免費層睡著（睡著後第一個請求要等 50 秒）
+# 用 GitHub Actions 不需要額外帳號；私人 repo 每月 2000 分鐘免費額度，這個用量約 700 分鐘。
+
+name: keepalive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping /api/health
+        run: |
+          for i in 1 2 3; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 \
+              https://huishitong.onrender.com/api/health || echo 000)
+            echo "第 $i 次：HTTP $code"
+            if [ "$code" = "200" ]; then exit 0; fi
+            sleep 20
+          done
+          echo "三次都失敗"
+          exit 1

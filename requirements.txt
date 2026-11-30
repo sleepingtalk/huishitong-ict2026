@@ -1,0 +1,15 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+requests==2.32.3
+python-multipart==0.0.20
+sqlalchemy==2.1.9
+bcrypt==4.2.1
+PyJWT==2.10.1
+Pillow==12.2.0
+rapidocr_onnxruntime==1.2.3
+numpy==2.5.5
+opencc-python-reimplemented==0.1.7
+qrcode==8.2
+
+# PostgreSQL 驅動只在雲端需要（Neon / Render Postgres）。
+# 本機用 SQLite，不在這裡安裝，避免 Python 3.14 找不到 wheel。
